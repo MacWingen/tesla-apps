@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>WBG Chargemap</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,16 +12,16 @@
         }
     </script>
     <!-- PWA Web App Manifest & Meta Tags für Installation -->
-    <link rel="manifest" href='data:application/manifest+json;charset=utf-8,{"name":"WBG Chargemap","short_name":"Chargemap","start_url":".","display":"standalone","background_color":"%23000000","theme_color":"%2310b981","icons":[{"src":"icons/wbg-chargemap.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}'>
-    <link rel="icon" type="image/png" sizes="512x512" href="icons/wbg-chargemap.png">
-    <link rel="apple-touch-icon" href="icons/wbg-chargemap.png">
+    <link rel="manifest" href='data:application/manifest+json;charset=utf-8,{"name":"WBG Chargemap","short_name":"Chargemap","start_url":"https://macwingen.github.io/tesla-apps/wbg-chargemap.html","display":"standalone","background_color":"%23000000","theme_color":"%2310b981","icons":[{"src":"https://macwingen.github.io/tesla-apps/icons/wbg-v2-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"https://macwingen.github.io/tesla-apps/icons/wbg-v2-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}'>
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/wbg-v2-192.png">
+    <link rel="apple-touch-icon" href="icons/wbg-v2-180.png">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <!-- Open Graph / Social Media Vorschau -->
     <meta property="og:title" content="WBG Chargemap">
     <meta property="og:description" content="Ladeinfrastruktur & Ladezeit-Rechner für WBG Standorte">
-    <meta property="og:image" content="https://macwingen.github.io/tesla-apps/wbg-chargemap/icons/wbg-chargemap.png">
+    <meta property="og:image" content="https://macwingen.github.io/tesla-apps/icons/wbg-v2-512.png">
     <meta property="og:url" content="https://macwingen.github.io/tesla-apps/wbg-chargemap">
     <meta property="og:type" content="website">
     <!-- FontAwesome -->
@@ -56,57 +56,6 @@
             100% { transform: translateX(100%); }
         }
 
-        /* 4K Liquid Glass & 3D Depth Enhancements */
-        body {
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
-            background-color: #f3f4f6;
-        }
-        .dark body {
-            background-color: #000000;
-        }
-
-        .wbg-app-container {
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3), 
-                        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
-        }
-        .dark .wbg-app-container {
-            background-color: rgba(8, 8, 10, 0.88);
-            box-shadow: 0 40px 80px -16px rgba(0, 0, 0, 0.85), 
-                        0 0 0 1px rgba(255, 255, 255, 0.12) inset;
-        }
-
-        .wbg-header {
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-        }
-
-        .wbg-hero-box {
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-        .dark .wbg-hero-box {
-            background: linear-gradient(135deg, rgba(22, 27, 38, 0.92) 0%, rgba(10, 14, 20, 0.96) 100%);
-        }
-
-        .wbg-card-3d {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        .dark .wbg-card-3d {
-            background: linear-gradient(145deg, rgba(20, 25, 34, 0.88) 0%, rgba(11, 14, 20, 0.92) 100%);
-        }
-
-        .wbg-nearest-glow {
-            box-shadow: 0 10px 35px -4px rgba(16, 185, 129, 0.25);
-        }
-        .dark .wbg-nearest-glow {
-            background: linear-gradient(145deg, rgba(16, 42, 32, 0.92) 0%, rgba(10, 22, 17, 0.96) 100%);
-        }
-
         #calculatorSection, #infoSection {
             max-height: 800px;
             opacity: 1;
@@ -128,6 +77,62 @@
             document.write('<style>#calculatorSection { max-height: 500px !important; opacity: 1 !important; }</style>');
         }
     </script>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+    <style>
+        /* Design: Ladestrom bei Nacht */
+        :root { --bg:#eef3f8; --surface:#fff; --line:rgba(16,40,70,.08); --ink:#0b1b2e; --green:#00b87a; --volt:linear-gradient(110deg,#2cf5a0,#19d3ff); color-scheme:light; }
+        :root.dark { --bg:#050b16; --surface:#0d1829; --line:rgba(140,190,255,.13); --ink:#f2f8ff; --green:#2cf5a0; color-scheme:dark; }
+        body { font-family:Manrope,system-ui,sans-serif; height:100dvh; font-size:14px; background:var(--bg)!important; color:var(--ink)!important; font-variant-numeric:tabular-nums; }
+        .wbg-app-container { background:radial-gradient(90% 40% at 0 0,rgba(44,245,160,.16),transparent 70%),radial-gradient(80% 40% at 100% 8%,rgba(25,211,255,.18),transparent 70%),var(--bg)!important; border-color:var(--line); border-radius:30px; box-shadow:0 30px 70px -30px rgba(0,0,0,.55); }
+        @media (max-width:639px) { body { padding:0!important; } .wbg-app-container { border:0; border-radius:0; padding-top:env(safe-area-inset-top); } }
+        .wbg-card-3d { background:var(--surface)!important; border:1px solid var(--line)!important; border-radius:22px; box-shadow:0 14px 30px -22px rgba(8,30,70,.55); }
+        .wbg-nearest-glow { border:2px solid transparent!important; background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--volt) border-box!important; box-shadow:0 16px 40px -18px rgba(25,211,255,.65); }
+        .wbg-hero-box { background:radial-gradient(120% 140% at 100% 0,#0f4a63,transparent 60%),linear-gradient(150deg,#0a2a2c,#08142b)!important; border:1px solid rgba(120,255,220,.2)!important; border-radius:20px; padding:14px 16px; box-shadow:0 20px 44px -22px rgba(25,211,255,.8); }
+        .wbg-hero-box span, .wbg-hero-box strong { color:#eafffb!important; }
+        #topFinishTime, #topCostVal { font-size:clamp(18px,5.5vw,22px); font-weight:800; letter-spacing:-.04em; line-height:1.15; }
+        #calculatorSection, #infoSection { background:transparent; border:0; }
+        #calculatorSection:not(.collapsed) { max-height:60dvh!important; overflow-y:auto; }
+        #infoSection:not(.collapsed) { max-height:55dvh; overflow-y:auto; }
+        button.bg-emerald-600 { background:var(--volt)!important; border-color:transparent!important; color:#03251a!important; box-shadow:0 6px 18px -8px #19d3ff; }
+        .wbg-power { flex-direction:column; align-items:stretch; padding:10px; }
+        .wbg-power > div:first-child { justify-content:space-between; background:transparent; border:0; box-shadow:none; }
+        .wbg-power > div:last-child { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:4px; border-radius:16px; background:var(--bg); }
+        .wbg-power > div:last-child > * { margin:0!important; min-height:38px; border-color:transparent; border-radius:12px; font-size:13px; }
+        #batterySizeInput { width:56px; font-size:16px; }
+        input[type="range"] { height:6px; background:var(--line); }
+        input[type="range"]::-webkit-slider-thumb { width:26px; height:26px; border:5px solid #fff; background:var(--green); box-shadow:0 2px 12px rgba(0,200,140,.7); }
+        @media (max-width:380px) { #stationCardsContainer button span { display:none; }  }
+        /* Minimalistische Akku-/Leistungszeile */
+        .wbg-power { flex-direction:row; align-items:center; gap:8px; padding:2px 0; overflow:visible; background:transparent!important; border:0!important; box-shadow:none; }
+        .wbg-power > div:first-child { padding:0 4px; background:transparent; border:0; box-shadow:none; }
+        .wbg-power > div:first-child > span:first-child { display:none; }
+        #batterySizeInput { width:34px; }
+        .wbg-power > div:last-child { flex:1; min-width:0; padding:3px; background:var(--surface); }
+        .wbg-power > div:last-child > * { min-height:32px; padding:0; font-size:12px; box-shadow:none!important; white-space:nowrap; }
+        /* Smartphones: nichts abschneiden */
+        * { min-width:0; }
+        @media (max-width:639px) { .wbg-app-container { max-width:100%; height:100%; padding-bottom:env(safe-area-inset-bottom); }  }
+        @media (max-height:700px) { #calculatorSection:not(.collapsed) { max-height:45dvh!important; } }
+        /* Kompakt wie vorher */
+        .wbg-header { background:transparent!important; border-color:var(--line)!important; padding:8px 12px; }
+        .wbg-header h1 { font-size:15px; font-weight:800; white-space:nowrap; color:var(--ink)!important; }
+        .wbg-header > div:first-child > div:first-child { width:32px; height:32px; display:grid; place-items:center; border:0; border-radius:10px; background:var(--volt); color:#03251a!important; }
+        .wbg-header a, .wbg-header button { width:32px; height:32px; display:grid; place-items:center; border-radius:11px; background:var(--surface); border:1px solid var(--line); }
+        [id^="filter-"] { min-height:26px; border-radius:9px; }
+        #stationCardsContainer .wbg-card-3d { padding:10px; border-radius:14px; }
+        #stationCardsContainer .wbg-card-3d > div:last-child { flex-wrap:nowrap; white-space:nowrap; }
+        /* Großes Logo, runde Knöpfe */
+        .wbg-header { padding:10px 12px; }
+        .wbg-header > div:first-child > div:first-child { width:42px; height:42px; border-radius:14px; font-size:18px; box-shadow:0 8px 22px -8px #19d3ff; }
+        .wbg-header a, .wbg-header button { width:38px; height:38px; border-radius:50%; font-size:14px; }
+        [id^="filter-"] { min-height:32px; border-radius:11px; }
+        #stationCardsContainer a { padding:5px 10px; border-radius:99px; background:var(--volt); color:#03251a!important; font-weight:700; }
+        @media (max-width:400px) { #stationCardsContainer button span { display:none; } }
+        @media (max-width:375px) { .wbg-header h1 { font-size:13px; } .wbg-header a, .wbg-header button { width:33px; height:33px; } .wbg-header > div:first-child > div:first-child { width:36px; height:36px; } }
+        :focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+        @media (prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important; } }
+    </style>
 </head>
 <body class="bg-gray-100 dark:bg-black text-gray-900 dark:text-gray-100 h-screen flex flex-col items-center justify-center p-2 sm:py-3 overflow-hidden text-xs font-sans transition-colors duration-200">
 
@@ -185,7 +190,7 @@
                     </div>
 
                     <div class="relative z-10 text-right border-l border-gray-200/60 dark:border-gray-800/40 pl-4">
-                        <span class="text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold block">Gesamtkosten</span>
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold block">Ladekosten</span>
                         <div>
                             <strong id="topCostVal" class="text-lg font-black text-emerald-600 dark:text-emerald-400 tracking-tight">--,---</strong> <span class="text-xs text-emerald-600 dark:text-emerald-400 font-bold">€</span>
                         </div>
@@ -196,7 +201,7 @@
             </div>
 
             <!-- Kombinierter Batch: Akkukapazität & Ladeleistung-Schnellwahl -->
-            <div class="wbg-card-3d bg-white/80 dark:bg-gray-950/70 border border-gray-200/60 dark:border-gray-800/40 rounded-xl px-2 py-1.5 flex items-center justify-between gap-2 overflow-x-auto">
+            <div class="wbg-card-3d bg-white/80 dark:bg-gray-950/70 border border-gray-200/60 dark:border-gray-800/40 rounded-xl px-2 py-1.5 flex items-center justify-between gap-2 overflow-x-auto wbg-power">
                 <div class="flex items-center space-x-1 bg-gray-50 dark:bg-gray-900/80 border border-gray-200/60 dark:border-gray-800/40 rounded-lg px-2 py-1 shrink-0 shadow-sm">
                     <span class="text-gray-500 dark:text-gray-400 text-[10px] font-medium">Akkukapazität:</span>
                     <input type="number" id="batterySizeInput" value="60" min="10" max="100" step="1" inputmode="numeric" pattern="[0-9]*" oninput="onBatteryInputChanged()" class="w-9 bg-transparent text-right font-bold text-emerald-600 dark:text-emerald-400 outline-none text-xs">
@@ -286,7 +291,7 @@
                         <p class="text-[10px] text-gray-700 dark:text-gray-300 leading-snug font-medium">
                             Diese App wurde privat von einem Mieter erstellt. Die WBG hat damit nichts zu tun. Bei Fehlern oder Fragen zur App bitte direkt mich anschreiben:
                         </p>
-                        <a href="mailto:t.winingen@outlook.de?subject=WBG%20Chargemap%20-%20Feedback" class="text-emerald-600 dark:text-emerald-400 hover:underline font-bold flex items-center pt-0.5">
+                        <a href="mailto:t.wingen@outlook.de?subject=WBG%20Chargemap%20-%20Feedback" class="text-emerald-600 dark:text-emerald-400 hover:underline font-bold flex items-center pt-0.5">
                             <i class="fa-solid fa-envelope mr-1.5"></i>E-Mail an den App-Ersteller senden
                         </a>
                     </div>
@@ -332,10 +337,12 @@
         }
         let baseLossFactor = 1.07;
         let weatherLoaded = false;
+        let hasGps = false;
+        const num = (v, d) => Number.isFinite(parseFloat(v)) ? parseFloat(v) : d;
         
         let isChargingLive = localStorage.getItem('wbg_is_charging') === 'true';
         let chargeStartTime = parseInt(localStorage.getItem('wbg_charge_start_time')) || Date.now();
-        let chargeStartSoc = parseInt(localStorage.getItem('wbg_charge_start_soc')) || 20;
+        let chargeStartSoc = num(localStorage.getItem('wbg_charge_start_soc'), 20);
 
         const rawWbgData = [
             { id: 'veilchenweg', title: 'Veilchenweg 10', address: 'Veilchenweg 10, 44532 Lünen-Niederaden', lat: 51.5959284, lon: 7.5578789, count: '2x', kw: '11 kW', price: 0.38, city: 'Lünen', url: 'https://www.google.com/maps/place/Veilchenweg+10,+44532+L%C3%BCnen-Niederaden/@51.5959284,7.5578789,753m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47b911c5829883dd:0x98315dd575de0e1e!8m2!3d51.5959284!4d7.5578789!16s%2Fg%2F11csgyvvw7?authuser=0&entry=ttu' },
@@ -368,7 +375,7 @@
             
             if (isChargingLive) {
                 chargeStartTime = Date.now();
-                chargeStartSoc = parseInt(document.getElementById('startSoc').value) || 20;
+                chargeStartSoc = num(document.getElementById('startSoc').value, 20);
                 localStorage.setItem('wbg_charge_start_time', chargeStartTime);
                 localStorage.setItem('wbg_charge_start_soc', chargeStartSoc);
             }
@@ -483,6 +490,7 @@
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                     (pos) => {
+                        hasGps = true;
                         userLat = pos.coords.latitude;
                         userLon = pos.coords.longitude;
                         fetchWeather();
@@ -593,9 +601,9 @@
             if (isChargingLive) {
                 let elapsedHours = (Date.now() - chargeStartTime) / 3600000;
                 let addedNetKwh = (chargeKw / currentLossFactor) * elapsedHours;
-                liveSoc = Math.min(target, chargeStartSoc + (addedNetKwh / netCapacity) * 100);
+                liveSoc = Math.max(chargeStartSoc, Math.min(target, chargeStartSoc + (addedNetKwh / netCapacity) * 100));
                 
-                let totalNeededNetKwh = ((target - chargeStartSoc) / 100) * netCapacity;
+                let totalNeededNetKwh = (Math.max(0, target - chargeStartSoc) / 100) * netCapacity;
                 let currentLoadedNetKwh = ((liveSoc - chargeStartSoc) / 100) * netCapacity;
                 let remainingNetKwh = Math.max(0, totalNeededNetKwh - currentLoadedNetKwh);
                 let remainingGrossKwh = remainingNetKwh * currentLossFactor;
@@ -710,7 +718,7 @@
         }
 
         function createCardHtml(st, isFav, isNearest, metrics) {
-            const distText = st.distance < 1 ? (st.distance * 1000).toFixed(0) + ' m' : st.distance.toFixed(1) + ' km';
+            const distText = !hasGps ? '–' : st.distance < 1 ? (st.distance * 1000).toFixed(0) + ' m' : st.distance.toFixed(1) + ' km';
             const starClass = isFav ? "fa-solid text-amber-400" : "fa-regular text-gray-400 hover:text-amber-300";
             const streetOnly = st.title.includes(',') ? st.title.split(',')[0].trim() : st.title;
             const cleanAddress = st.address.includes(',') ? st.address.split(',')[1].trim() : st.address;
@@ -778,8 +786,8 @@
                 return { ...st, distance: dist };
             });
 
-            wbgStations.sort((a, b) => a.distance - b.distance);
-            const nearestStationId = wbgStations.length > 0 ? wbgStations[0].id : null;
+            if (hasGps) wbgStations.sort((a, b) => a.distance - b.distance);
+            const nearestStationId = hasGps ? wbgStations[0].id : null;
 
             let cityStations = wbgStations;
             if (currentFilter !== 'Alle') {
@@ -930,10 +938,10 @@
             }
         }
         
-        const APP_VERSION = 'v2026-11-05-33';
+        const APP_VERSION = 'v2026-12-17-06';
         
         function checkForAppUpdates() {
-            fetch('index.html?check=' + Date.now(), { cache: 'no-store' })
+            fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' })
                 .then(res => res.text())
                 .then(html => {
                     if (html.includes('APP_VERSION') && !html.includes(APP_VERSION)) {
