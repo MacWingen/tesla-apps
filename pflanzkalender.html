@@ -4,154 +4,468 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#06120d">
-<title>Pflanzkalender</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pflanzkalender · Gartenmanager</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
 <style>
-:root{--bg:#06120d;--s:rgba(255,255,255,.06);--l:rgba(255,255,255,.1);--ink:#eafff2;--mut:#8fb3a1;--gr:linear-gradient(110deg,#c8ff5e,#2cf5a0);--v:#b18cff;--o:#ffb347;--w:#ff6b6b;color-scheme:dark}
-@media(prefers-color-scheme:light){:root{--bg:#eef6f0;--s:#fff;--l:rgba(10,50,30,.1);--ink:#0b2a1a;--mut:#4d6d5c;--gr:linear-gradient(110deg,#6fd11f,#0fb77a);color-scheme:light}}
+:root{
+  --bg:#06120d;--bg-solid:#081610;--s:rgba(255,255,255,.06);--l:rgba(255,255,255,.11);
+  --ink:#eafff2;--mut:#92b8a5;--gr:linear-gradient(110deg,#c8ff5e,#2cf5a0);
+  --v:#b18cff;--o:#ffb347;--o-fade:rgba(255,179,71,.25);--w:#ff6b6b;--b:#4cc9f0;
+  --ok:#2cf5a0;color-scheme:dark
+}
+@media(prefers-color-scheme:light){
+  :root{
+    --bg:#eef6f0;--bg-solid:#eef6f0;--s:#fff;--l:rgba(10,50,30,.12);
+    --ink:#0b2a1a;--mut:#4a6b59;--gr:linear-gradient(110deg,#6fd11f,#0fb77a);
+    --o-fade:rgba(255,179,71,.3);--b:#0077b6;--ok:#0fb77a;color-scheme:light
+  }
+}
 *{box-sizing:border-box;margin:0}
-body{font:14px Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(80% 35% at 0 0,rgba(44,245,160,.16),transparent 70%),radial-gradient(70% 30% at 100% 5%,rgba(200,255,94,.12),transparent 70%),var(--bg);min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) 12px 40px}
-main{max-width:1100px;margin:auto}
+body{
+  font:14px/1.45 Manrope,system-ui,-apple-system,sans-serif;color:var(--ink);
+  background:radial-gradient(80% 35% at 0 0,rgba(44,245,160,.15),transparent 70%),
+             radial-gradient(70% 30% at 100% 5%,rgba(200,255,94,.11),transparent 70%),var(--bg);
+  min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) 12px max(40px,env(safe-area-inset-bottom))
+}
+main{max-width:1120px;margin:auto}
 header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.logo{width:42px;height:42px;border-radius:14px;background:var(--gr);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 22px -8px #2cf5a0}
-h1{font-size:19px;font-weight:800;letter-spacing:-.02em;flex:1;white-space:nowrap}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--gr);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 22px -8px #2cf5a0;flex-shrink:0}
+.title-wrap{flex:1;min-width:160px}
+h1{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.live-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--mut);margin-top:3px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.live-dot.off{background:var(--o);box-shadow:none}
 form{display:flex;gap:6px;width:100%}
-input{flex:1;min-width:0;background:var(--s);border:1px solid var(--l);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px}
-button{font:inherit;cursor:pointer;border:0}
-form button{background:var(--gr);color:#04241a;font-weight:800;border-radius:12px;padding:0 16px}
-.card{background:var(--s);border:1px solid var(--l);border-radius:22px;padding:16px;margin-bottom:12px}
-.hero{background:radial-gradient(120% 140% at 100% 0,rgba(44,245,160,.28),transparent 60%),var(--s)}
-.hero small{color:var(--mut);font-weight:600}
-.hero h2{font-size:clamp(20px,5.5vw,28px);font-weight:800;letter-spacing:-.03em;margin:4px 0 10px}
+input{flex:1;min-width:0;background:var(--s);border:1px solid var(--l);color:var(--ink);border-radius:12px;padding:11px 13px;font:inherit;font-size:16px}
+input:focus{outline:2px solid #2cf5a0;outline-offset:1px}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
+form button{background:var(--gr);color:#04241a;font-weight:800;border-radius:12px;padding:0 18px;min-height:44px}
+.card{background:var(--s);border:1px solid var(--l);border-radius:22px;padding:16px;margin-bottom:12px;backdrop-filter:blur(10px)}
+.hero{background:radial-gradient(120% 140% at 100% 0,rgba(44,245,160,.24),transparent 60%),var(--s)}
+.hero small{color:var(--mut);font-weight:600;display:block}
+.hero h2{font-size:clamp(21px,5.5vw,29px);font-weight:800;letter-spacing:-.03em;margin:4px 0 10px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{background:var(--l);border-radius:99px;padding:5px 10px;font-weight:600;font-size:12.5px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px}
-.kpi div{background:var(--l);border-radius:14px;padding:10px}
-.kpi b{display:block;font-size:18px;font-weight:800}.kpi span{font-size:11px;color:var(--mut);font-weight:600}
-.tabs{display:flex;gap:6px;margin:4px 0 10px}
-.tabs button{background:var(--s);border:1px solid var(--l);color:var(--mut);border-radius:99px;padding:7px 14px;font-weight:700}
+.chip{background:var(--l);border-radius:99px;padding:6px 11px;font-weight:700;font-size:12.5px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-top:14px}
+.kpi div{background:var(--l);border-radius:14px;padding:10px 12px}
+.kpi b{display:block;font-size:18px;font-weight:800;line-height:1.2}
+.kpi span{font-size:11px;color:var(--mut);font-weight:600}
+.water-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(76,201,240,.1);border:1px solid rgba(76,201,240,.25)}
+.water-bar b{font-size:13.5px}
+.water-btn{background:var(--l);color:var(--ink);border:1px solid var(--l);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;min-height:36px}
+.water-btn.done{background:var(--b);color:#041e29;border-color:transparent}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:var(--s);border:1px solid var(--l);color:var(--mut);border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px;min-height:38px}
 .tabs .on{background:var(--gr);color:#04241a;border-color:transparent}
+.search-mini{max-width:220px;padding:7px 12px;font-size:13px;border-radius:99px;min-height:38px}
+
+/* Desktop Jahres-Kalender */
 .cal{overflow-x:auto;padding:0}
-.g{min-width:780px}
-.r{display:grid;grid-template-columns:132px 1fr;border-top:1px solid var(--l);cursor:pointer}
-.r:hover{background:var(--l)}
-.nm{position:sticky;left:0;z-index:2;background:var(--bg);padding:9px 10px;font-weight:700;font-size:13px;display:flex;gap:6px;align-items:center;line-height:1.15}
+.g{min-width:800px}
+.mh{display:grid;grid-template-columns:148px repeat(12,1fr);font-size:11px;font-weight:700;color:var(--mut);padding:10px 0;border-bottom:1px solid var(--l)}
+.mh span{text-align:center}
+.mh span:first-child{text-align:left;padding-left:12px;position:sticky;left:0;background:var(--bg-solid);z-index:3}
+.r{display:grid;grid-template-columns:148px 1fr;border-top:1px solid var(--l);cursor:pointer;transition:background .15s}
+.r:hover{background:rgba(255,255,255,.04)}
+.nm{position:sticky;left:0;z-index:2;background:var(--bg-solid);padding:10px 10px 10px 12px;font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;line-height:1.15;border-right:1px solid var(--l)}
 .nm em{font-style:normal;font-size:19px}
 .nm small{display:block;font-size:10.5px;font-weight:700;margin-top:2px}
-.k-now{color:#2cf5a0}.k-soon{color:var(--o)}.k-warn{color:var(--w)}.k-vor{color:var(--v)}
-.t{position:relative;height:46px;background:linear-gradient(90deg,var(--l) 1px,transparent 1px) 0 0/8.333% 100%}
-.b{position:absolute;top:15px;height:16px;border-radius:99px}
-.b.v{background:var(--v);opacity:.85}.b.s{background:var(--gr);box-shadow:0 0 12px rgba(44,245,160,.5)}.b.h{background:var(--o);opacity:.9}
-.d{position:absolute;top:9px;width:6px;height:28px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff}
-.td{position:absolute;top:0;bottom:0;width:2px;background:var(--w);z-index:1}
-.mh{display:grid;grid-template-columns:132px repeat(12,1fr);font-size:11px;font-weight:700;color:var(--mut);padding:10px 0}
-.mh span:first-child{padding-left:10px;position:sticky;left:0;background:var(--bg)}
-.dt{display:none;grid-column:1/-1;padding:0 12px 12px;color:var(--mut);line-height:1.6;position:sticky;left:0;width:min(100vw - 24px,700px)}
-.o .dt{display:block}.dt b{color:var(--ink)}
-.leg{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:12px;font-weight:600;padding:4px 4px 0}
-.leg i{display:inline-block;width:18px;height:8px;border-radius:9px;margin-right:5px}
+.k-now{color:var(--ok)}.k-soon{color:var(--o)}.k-warn{color:var(--w)}.k-vor{color:var(--v)}
+.t{position:relative;height:48px;background:linear-gradient(90deg,var(--l) 1px,transparent 1px) 0 0/8.333% 100%}
+.b{position:absolute;top:16px;height:16px;border-radius:99px}
+.b.v{background:var(--v);opacity:.85}
+.b.s{background:var(--gr);box-shadow:0 0 10px rgba(44,245,160,.45)}
+.b.h{background:var(--o);opacity:.9}
+.b.wlock{background:rgba(255,107,107,.45);border:1px solid rgba(255,107,107,.7)}
+.d{position:absolute;top:9px;width:5px;height:30px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff;z-index:2}
+.td{position:absolute;top:0;bottom:0;width:2px;background:var(--w);z-index:3}
+.dt{display:none;grid-column:1/-1;padding:12px 14px 16px;color:var(--mut);line-height:1.55;position:sticky;left:0;width:min(100vw - 28px,760px);border-top:1px dashed var(--l);background:rgba(0,0,0,.18)}
+.o .dt{display:block}
+.dt b{color:var(--ink)}
+
+/* 1-Balken-Phasen-Tracker (Download-/Risiko-Balken) */
+.phase-box{margin:10px 0 12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--l)}
+.phase-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-bottom:8px;flex-wrap:wrap}
+.phase-track{position:relative;height:20px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);display:flex}
+.seg-red{height:100%;background:repeating-linear-gradient(45deg,rgba(255,107,107,.78),rgba(255,107,107,.78) 6px,rgba(255,107,107,.52) 6px,rgba(255,107,107,.52) 12px)}
+.seg-grn{height:100%;background:linear-gradient(90deg,#2cf5a0,#c8ff5e)}
+.seg-har{height:100%;background:linear-gradient(90deg,#ffb347 0%,#ffb347 55%,rgba(255,179,71,.22) 100%)}
+.phase-fill{position:absolute;top:0;bottom:0;left:0;background:rgba(255,255,255,.14);border-right:2px solid #fff;pointer-events:none}
+.phase-peak{position:absolute;top:-2px;bottom:-2px;width:4px;border-radius:2px;background:#fff;box-shadow:0 0 10px #fff;z-index:3}
+.phase-labels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:5px}
+.w-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--l)}
+.w-badge.no{color:var(--b)}.w-badge.light{color:var(--o)}.w-badge.yes{color:var(--w)}
+
+/* Mobile Karten-Ansicht (<720px) */
+.mob-list{display:none;flex-direction:column;gap:10px}
+.m-card{background:var(--s);border:1px solid var(--l);border-radius:18px;padding:14px;cursor:pointer}
+.m-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m-name{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.m-name em{font-style:normal;font-size:21px}
+.m-sub{font-size:12px;font-weight:700;margin-top:2px}
+.m-dt{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--l);font-size:12.5px;color:var(--mut);line-height:1.5}
+.m-card.o .m-dt{display:block}
+@media(max-width:720px){
+  .cal{display:none}
+  .mob-list{display:flex}
+  .search-mini{max-width:100%;width:100%}
+}
+
+.leg{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:12px;font-weight:600;padding:6px 4px 0}
+.leg i{display:inline-block;width:16px;height:8px;border-radius:9px;margin-right:5px;vertical-align:middle}
 .msg{padding:30px;text-align:center;color:var(--mut)}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div class="logo">🌱</div><h1 id="ort">Pflanzkalender</h1>
-  <form id="f"><input id="q" placeholder="PLZ oder Ort, z. B. 44532" inputmode="text" autocomplete="postal-code"><button>Berechnen</button></form>
+  <div class="logo">🌱</div>
+  <div class="title-wrap">
+    <h1 id="ort">Pflanzkalender</h1>
+    <div class="live-badge"><i class="live-dot" id="liveDot"></i><span id="liveTxt">Initialisiere …</span></div>
+  </div>
+  <form id="f">
+    <input id="q" placeholder="PLZ oder Ort, z. B. 44532" inputmode="text" autocomplete="postal-code">
+    <button type="submit">Berechnen</button>
+  </form>
 </header>
-<div id="app"><div class="card msg">Lade 20 Jahre Wetterdaten …</div></div>
+<div id="app"><div class="card msg">Lade 20 Jahre Wetterdaten & Live-Vorhersage …</div></div>
 </main>
 <script>
-// n, Symbol, Art (s=säen, p=pflanzen), Mindest-Bodentemp °C (7-Tage-Mittel), frostempfindlich, Tage bis Ernte, Wochen Vorzucht, Höchsttemp, Überraschung, Herbstkultur
+// n=Name, e=Emoji, t=s(säen)/p(pflanzen), T=Min-Boden°C, F=frostempfindlich, D=Tage bis Ernte, W=Wochen Vorzucht, X=Max-Temp, u=Überraschend, a=Herbstkultur, wb=Wasserbedarf(1-3)
 const P=[
-["Tomate","🍅","p",12,1,85,6],["Paprika","🫑","p",14,1,100,8],["Gurke","🥒","p",14,1,60,4],["Zucchini","🥒","p",12,1,55,3],
-["Kürbis","🎃","p",12,1,110,4],["Zuckermais","🌽","s",12,1,100],["Buschbohne","🫛","s",12,1,65],["Erbse","🫛","s",5,0,80,0,18],
-["Möhre","🥕","s",7,0,100],["Radieschen","🔴","s",5,0,30,0,18],["Pflücksalat","🥬","s",6,0,50,0,18],["Spinat","🥬","s",4,0,50,0,16],
-["Kohlrabi","🥬","p",7,0,65,4,20],["Brokkoli","🥦","p",8,0,90,5,20],["Rosenkohl","🥦","p",8,0,150,6,20],["Mangold","🥬","s",8,0,70],
-["Rote Bete","🟣","s",8,0,90],["Kartoffel","🥔","p",8,1,110],["Zwiebel","🧅","p",6,0,120],["Basilikum","🌿","p",14,1,40,4],
-["Knoblauch","🧄","p",3,0,0,0,13,0,1],["Feldsalat","🌱","s",4,0,0,0,15,0,1],
-["Süßkartoffel","🍠","p",15,1,130,8,0,1],["Edamame","🫛","s",13,1,90,0,0,1],["Melone","🍈","p",15,1,100,6,0,1],
-["Physalis","🟠","p",14,1,120,8,0,1],["Pak Choi","🥬","s",8,0,45,0,20,1]];
+  ["Tomate","🍅","p",12,1,85,6,0,0,0,3],["Paprika","🫑","p",14,1,100,8,0,0,0,3],["Gurke","🥒","p",14,1,60,4,0,0,0,3],["Zucchini","🥒","p",12,1,55,3,0,0,0,2],
+  ["Kürbis","🎃","p",12,1,110,4,0,0,0,2],["Zuckermais","🌽","s",12,1,100,0,0,0,0,2],["Buschbohne","🫛","s",12,1,65,0,0,0,0,2],["Erbse","🫛","s",5,0,80,0,18,0,0,2],
+  ["Möhre","🥕","s",7,0,100,0,0,0,0,1],["Radieschen","🔴","s",5,0,30,0,18,0,0,2],["Pflücksalat","🥬","s",6,0,50,0,18,0,0,2],["Spinat","🥬","s",4,0,50,0,16,0,0,2],
+  ["Kohlrabi","🥬","p",7,0,65,4,20,0,0,2],["Brokkoli","🥦","p",8,0,90,5,20,0,0,2],["Rosenkohl","🥦","p",8,0,150,6,20,0,0,2],["Mangold","🥬","s",8,0,70,0,0,0,0,2],
+  ["Rote Bete","🟣","s",8,0,90,0,0,0,0,1],["Kartoffel","🥔","p",8,1,110,0,0,0,0,2],["Zwiebel","🧅","p",6,0,120,0,0,0,0,1],["Basilikum","🌿","p",14,1,40,4,0,0,0,2],
+  ["Knoblauch","🧄","p",3,0,0,0,13,0,1,1],["Feldsalat","🌱","s",4,0,0,0,15,0,1,1],
+  ["Süßkartoffel","🍠","p",15,1,130,8,0,1,0,2],["Edamame","🫛","s",13,1,90,0,0,1,0,2],["Melone","🍈","p",15,1,100,6,0,1,0,3],
+  ["Physalis","🟠","p",14,1,120,8,0,1,0,2],["Pak Choi","🥬","s",8,0,45,0,20,1,0,2]
+];
 const MN=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
-const $=s=>document.querySelector(s), LS={g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const $=s=>document.querySelector(s);
+const LS={
+  g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
+  s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+
+// IndexedDB für große 20-Jahres-Wetterarchive (kein localStorage-Limit)
+const IDB={
+  open:()=>new Promise((res,rej)=>{
+    if(!window.indexedDB)return rej("no-idb");
+    const r=indexedDB.open("gartenmanager_db",1);
+    r.onupgradeneeded=e=>e.target.result.createObjectStore("cache");
+    r.onsuccess=e=>res(e.target.result);
+    r.onerror=()=>rej("idb-err");
+  }),
+  g:async k=>{try{const db=await IDB.open();return await new Promise(res=>{const tx=db.transaction("cache","readonly").objectStore("cache").get(k);tx.onsuccess=()=>res(tx.result||null);tx.onerror=()=>res(null)})}catch{return null}},
+  s:async(k,v)=>{try{const db=await IDB.open();await new Promise(res=>{const tx=db.transaction("cache","readwrite");tx.objectStore("cache").put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>res()})}catch{}}
+};
+
 const doyOf=t=>{const[y,m,d]=t.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5)};
-const fmt=d=>new Date(Date.UTC(2023,0,d)).toLocaleDateString("de-DE",{day:"numeric",month:"short",timeZone:"UTC"});
+const fmt=d=>{const dd=((d-1)%365+365)%365+1;return new Date(Date.UTC(2023,0,dd)).toLocaleDateString("de-DE",{day:"numeric",month:"short",timeZone:"UTC"})};
 const pct=(a,p)=>[...a].sort((x,y)=>x-y)[Math.floor(p*(a.length-1))];
 const j=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
-let ALL=[],C,FC,TD,filter="all";
+const todayStr=()=>new Date().toLocaleDateString("sv");
+
+let ALL=[],C,FC,TD=doyOf(todayStr()),filter="all",searchQ="",lastSync=0,CUR_LOC=null,openSet=new Set();
 
 function climate(time,mn,mu){
   const m7=mu.map((_,i)=>{let s=0,c=0;for(let k=Math.max(0,i-6);k<=i;k++)if(mu[k]!=null){s+=mu[k];c++}return c?s/c:null});
-  const Y={};time.forEach((t,i)=>{const y=t.slice(0,4),d=doyOf(t);(Y[y]=Y[y]||{m:[],lo:[],n:0});Y[y].m[d]=m7[i];Y[y].lo[d]=mn[i];Y[y].n++});
+  const Y={};
+  time.forEach((t,i)=>{
+    const y=t.slice(0,4),d=doyOf(t);
+    (Y[y]=Y[y]||{m:[],lo:[],n:0});
+    Y[y].m[d]=m7[i];Y[y].lo[d]=mn[i];Y[y].n++;
+  });
   const yrs=Object.values(Y).filter(y=>y.n>350),last=[],first=[];
-  yrs.forEach(y=>{let l=0,f=365;for(let d=1;d<=181;d++)if(y.lo[d]<=0)l=d;for(let d=366;d>=213;d--)if(y.lo[d]<=0)f=d;last.push(l);first.push(f)});
+  yrs.forEach(y=>{
+    let l=0,f=365;
+    for(let d=1;d<=181;d++)if(y.lo[d]!=null&&y.lo[d]<=0)l=d;
+    for(let d=Math.min(365,y.lo.length-1);d>=213;d--)if(y.lo[d]!=null&&y.lo[d]<=0)f=d;
+    last.push(l);first.push(f);
+  });
   return{yrs,n:yrs.length,lastP:pct(last,.9),firstP:pct(first,.1)};
 }
+
 function calc(p){
   const[n,e,t,T,F,D,W,X,u,a]=p,hi=X||99,cap=a?999:C.firstP+(F?0:40),ok=[];
   const pr=d=>C.yrs.filter(y=>y.m[d]>=T&&y.m[d]<=hi).length/C.n;
-  for(let d=1;d<=365;d++){const q=pr(d);let g=q>=.8;
+  for(let d=1;d<=365;d++){
+    const q=pr(d);let g=q>=.8;
     if(F)g=g&&d+(t=="s"?10:0)>=C.lastP;
-    g=a?g&&d>=213:g&&d+D<=cap;ok[d]=g?q:0}
+    g=a?g&&d>=213:g&&d+D<=cap;
+    ok[d]=g?q:0;
+  }
   const runs=[];let s=0;
-  for(let d=1;d<=366;d++){if(d<=365&&ok[d]){if(!s)s=d}else if(s){if(d-s>=5)runs.push([s,d-1]);s=0}}
+  for(let d=1;d<=366;d++){
+    if(d<=365&&ok[d]){if(!s)s=d}
+    else if(s){if(d-s>=5)runs.push([s,d-1]);s=0}
+  }
   const best=runs.length?(()=>{const r=runs[0];for(let d=r[0];d<=r[1];d++)if(ok[d]>=.9)return d;return r[0]})():0;
   const vor=W?runs.map(r=>[Math.max(1,r[0]-7*W),r[0]-1]):[];
   const har=a?[]:runs.map(r=>[r[0]+D,Math.min(r[1]+D,C.firstP+(F?0:25))]).filter(h=>h[0]<h[1]);
-  return{runs,vor,har,best,prob:best?ok[best]:0};
+
+  // Dynamische Frost-/Kälte-Verlängerung über Live-Vorhersage
+  let blockedDays=0;
+  if(runs.length && TD>=runs[0][0] && TD<=runs[0][1]){
+    if(F && FC.min10<=1) blockedDays=Math.max(blockedDays,10);
+    else if(FC.m7<T-1) blockedDays=Math.max(blockedDays,7);
+  }
+  const effStart=best?best+blockedDays:0;
+  const effHarStart=a?0:(effStart?effStart+D:0);
+  const effHarEnd=a?0:(C.firstP+(F?0:25));
+  return{runs,vor,har,best,effStart,blockedDays,effHarStart,effHarEnd,prob:best?ok[best]:0};
 }
+
+function wateringStatus(wb=2){
+  if(FC.m7<4 || FC.min10<=0)return{k:"no",x:"Ruht / Kein Gießen"};
+  const wateredToday=LS.g("gm_watered")===todayStr();
+  if(wateredToday)return{k:"no",x:"Heute bereits gegossen"};
+  const rainScore=FC.rainPast3*0.7+FC.rainNext3;
+  const need=wb===3?12:wb===2?8:5;
+  if(rainScore>=need)return{k:"no",x:`Nicht gießen (${FC.rainNext3.toFixed(0)} mm Regen)`};
+  if(rainScore>=need*0.45)return{k:"light",x:`Leicht gießen (${FC.rainNext3.toFixed(0)} mm Regen)`};
+  return{k:"yes",x:`Aktiv gießen (trocken · ${FC.rainNext3.toFixed(0)} mm)`};
+}
+
 function status(p,r){
   const[,,t,T,F]=p,inR=x=>x.some(w=>TD>=w[0]&&TD<=w[1]);
   if(inR(r.runs)){
-    if(F&&FC.min10<=1)return{k:"warn",x:"Warten · Frost in den nächsten 10 Tagen"};
-    if(FC.m7<T-1)return{k:"warn",x:`Noch zu kalt · Boden ca. ${FC.m7.toFixed(0)} °C`};
-    return{k:"now",x:t=="s"?"Jetzt säen":"Jetzt pflanzen"};
+    if(F&&FC.min10<=1)return{k:"warn",x:"Warten · Frost im 10-Tage-Trend",in:0};
+    if(FC.m7<T-1)return{k:"warn",x:`Noch zu kalt · Boden ca. ${FC.m7.toFixed(0)} °C`,in:0};
+    return{k:"now",x:t=="s"?"Jetzt säen":"Jetzt pflanzen",in:0};
   }
-  if(inR(r.vor))return{k:"vor",x:"Jetzt drinnen vorziehen"};
+  if(inR(r.vor))return{k:"vor",x:"Jetzt drinnen vorziehen",in:0};
   const dl=[...r.vor,...r.runs].map(w=>w[0]>TD?w[0]-TD:w[0]+365-TD);
   const m=dl.length?Math.min(...dl):999;
-  return m<=45?{k:"soon",x:`in ${m} Tagen`}:{k:"",x:"",in:m};
+  return m<=45?{k:"soon",x:`in ${m} Tagen`,in:m}:{k:"",x:"",in:m};
 }
+
 const pos=d=>((d-1)/365*100).toFixed(2);
 const bar=(w,c)=>`<i class="b ${c}" style="left:${pos(w[0])}%;width:${Math.max(1.3,(w[1]-w[0]+1)/365*100).toFixed(2)}%"></i>`;
+
+function renderPhaseTracker(x){
+  const{p,r}=x, D=p[5];
+  if(!r.effStart)return"";
+  const start=r.effStart;
+  const end=r.effHarEnd>start?r.effHarEnd:start+Math.max(60,D+30);
+  const span=Math.max(30,end-start);
+  const redEnd=Math.min(100,Math.max(10,(start/365)*100));
+  const grnW=p[9]?40:Math.max(12,((Math.min(end,start+Math.max(18,Math.round(D*0.35)))-start)/365)*100);
+  const harW=p[9]?0:Math.max(10,100-redEnd-grnW);
+  const progPct=Math.max(0,Math.min(100,(TD/365)*100));
+  const peakPct=Math.max(2,Math.min(98,(start/365)*100));
+  const daysToGreen=start>TD?start-TD:0;
+  const w=wateringStatus(p[10]);
+
+  return`<div class="phase-box">
+    <div class="phase-head">
+      <span>${daysToGreen>0?`⏳ Noch ${daysToGreen} Tage bis Grün`:`✅ Sicheres Pflanz-/Saatfenster`}</span>
+      <span class="w-badge ${w.k}">💧 ${w.x}</span>
+    </div>
+    <div class="phase-track">
+      <div class="seg-red" style="width:${redEnd.toFixed(1)}%"></div>
+      <div class="seg-grn" style="width:${grnW.toFixed(1)}%"></div>
+      ${harW>0?`<div class="seg-har" style="width:${harW.toFixed(1)}%"></div>`:""}
+      <div class="phase-fill" style="width:${progPct.toFixed(1)}%"></div>
+      <div class="phase-peak" style="left:calc(${peakPct.toFixed(1)}% - 2px)" title="Perfekter Start: ${fmt(start)}"></div>
+    </div>
+    <div class="phase-labels">
+      <span>Rot: Risiko${r.blockedDays?` (+${r.blockedDays}T Forecast)`:""}</span>
+      <span>⚪ Start: ${fmt(start)}</span>
+      <span>${p[9]?"Überwinterung":`Ernte-Peak ab ${fmt(r.effHarStart)}`}</span>
+    </div>
+  </div>`;
+}
+
+function updateLiveBadge(offline=false){
+  const dot=$("#liveDot"),txt=$("#liveTxt");
+  if(!dot||!txt)return;
+  if(offline){dot.classList.add("off");txt.textContent="Offline · Cache aktiv";return}
+  dot.classList.remove("off");
+  if(!lastSync){txt.textContent="Lade Live-Daten …";return}
+  const min=Math.floor((Date.now()-lastSync)/60000);
+  txt.textContent=min<1?"Live · gerade aktualisiert":`Live · vor ${min} Min. aktualisiert`;
+}
+
 function render(){
-  const now=ALL.filter(x=>x.s.k=="now"||x.s.k=="vor"),nx=[...ALL].sort((a,b)=>(a.s.in||0)-(b.s.in||0)).find(x=>x.r.runs.length&&!now.includes(x));
-  const nxt=ALL.map(x=>{const d=[...x.r.vor,...x.r.runs].map(w=>w[0]>TD?w[0]-TD:w[0]+365-TD);return{x,d:Math.min(...d)}}).filter(o=>isFinite(o.d)&&!now.includes(o.x)).sort((a,b)=>a.d-b.d)[0];
-  const hero=now.length?`<h2>Heute passt es für ${now.length} Pflanzen</h2><div class="chips">${now.slice(0,10).map(x=>`<span class="chip">${x.p[1]} ${x.p[0]} · ${x.s.x.replace("Jetzt ","")}</span>`).join("")}</div>`
-    :`<h2>Heute ruht der Garten</h2><div class="chips">${nxt?`<span class="chip">Als Nächstes: ${nxt.x.p[1]} ${nxt.x.p[0]} ab ${fmt(((TD+nxt.d-1)%365)+1)}</span>`:""}</div>`;
-  const list=ALL.filter(x=>x.r.runs.length&&(filter=="all"||(filter=="now"&&(x.s.k=="now"||x.s.k=="vor"||x.s.k=="soon"))||(filter=="u"&&x.p[8])));
-  $("#app").innerHTML=`<div class="card hero"><small>Berechnet aus ${C.n} Jahren Wetterdaten · heute ${fmt(TD)}</small>${hero}
-  <div class="kpi"><div><b>${FC.m7.toFixed(1)} °C</b><span>Boden (Näherung)</span></div><div><b>${FC.min10.toFixed(1)} °C</b><span>Tiefstwert 10 Tage</span></div>
-  <div><b>${fmt(C.lastP)}</b><span>letzter Frost (9 von 10 Jahren)</span></div><div><b>${fmt(C.firstP)}</b><span>erster Frost (9 von 10 Jahren)</span></div></div></div>
-  <div class="tabs">${[["all","Alle"],["now","Jetzt & bald"],["u","Überraschend"]].map(([k,l])=>`<button data-f="${k}" class="${filter==k?"on":""}">${l}</button>`).join("")}</div>
-  <div class="card cal"><div class="g"><div class="mh"><span></span>${MN.map(m=>`<span>${m}</span>`).join("")}</div>
-  ${list.map((x,i)=>{const{p,r,s}=x;return`<div class="r" data-i="${ALL.indexOf(x)}"><div class="nm"><em>${p[1]}</em><div>${p[0]}${p[9]?" ★":""}<small class="k-${s.k}">${s.x}</small></div></div>
-  <div class="t"><i class="td" style="left:${pos(TD)}%"></i>${r.vor.map(w=>bar(w,"v")).join("")}${r.runs.map(w=>bar(w,"s")).join("")}${r.har.map(w=>bar(w,"h")).join("")}<i class="d" style="left:calc(${pos(r.best)}% - 3px)"></i></div>
-  <div class="dt"><b>Bester Tag: ${fmt(r.best)}</b> · passt in ${Math.round(r.prob*100)} % der letzten ${C.n} Jahre<br>${p[2]=="s"?"Säen":"Pflanzen"}: ${r.runs.map(w=>fmt(w[0])+" – "+fmt(w[1])).join(" · ")}${r.vor.length?`<br>Vorziehen ab ${fmt(r.vor[0][0])}`:""}${r.har.length?`<br>Ernte ca. ${fmt(r.har[0][0])} – ${fmt(r.har[0][1])}`:""}<br>Bedingung: Boden ≥ ${p[3]} °C${p[7]?`, ≤ ${p[7]} °C`:""}${p[4]?", nach dem letzten Frost":""}</div></div>`}).join("")}</div></div>
-  <div class="leg"><span><i style="background:var(--v)"></i>Vorziehen</span><span><i style="background:var(--gr)"></i>Säen / Pflanzen</span><span><i style="background:var(--o)"></i>Ernte</span><span>⚪ bester Tag</span><span>★ überrascht</span></div>`;
+  if(!C||!FC)return;
+  const now=ALL.filter(x=>x.s.k=="now"||x.s.k=="vor");
+  const nxt=ALL.filter(x=>x.r.runs.length&&!now.includes(x)).sort((a,b)=>(a.s.in??999)-(b.s.in??999))[0];
+  const wGlobal=wateringStatus(2);
+  const wateredToday=LS.g("gm_watered")===todayStr();
+
+  const hero=now.length
+    ?`<h2>Heute passt es für ${now.length} Pflanzen</h2><div class="chips">${now.slice(0,10).map(x=>`<span class="chip">${x.p[1]} ${x.p[0]} · ${x.s.x.replace("Jetzt ","")}</span>`).join("")}</div>`
+    :`<h2>Winterruhe – Garten pausiert</h2><div class="chips">${nxt?`<span class="chip">Als Nächstes: ${nxt.p[1]} ${nxt.p[0]} ab ${fmt(nxt.r.effStart||nxt.r.runs[0][0])}</span>`:""}</div>`;
+
+  const q=searchQ.trim().toLowerCase();
+  const list=ALL.filter(x=>{
+    if(!x.r.runs.length)return false;
+    if(q && !x.p[0].toLowerCase().includes(q))return false;
+    if(filter=="now")return x.s.k=="now"||x.s.k=="vor"||x.s.k=="soon"||x.s.k=="warn";
+    if(filter=="u")return !!x.p[8];
+    return true;
+  });
+
+  $("#app").innerHTML=`
+  <div class="card hero">
+    <small>Berechnet aus ${C.n} Jahren Archivdaten + 10-Tage-Vorhersage · heute ${fmt(TD)}</small>
+    ${hero}
+    <div class="kpi">
+      <div><b>${FC.m7.toFixed(1)} °C</b><span>Boden (7-Tage-Mittel)</span></div>
+      <div><b>${FC.min10.toFixed(1)} °C</b><span>Tiefstwert 10 Tage</span></div>
+      <div><b>${fmt(C.lastP)}</b><span>letzter Frost (9/10 J.)</span></div>
+      <div><b>${fmt(C.firstP)}</b><span>erster Frost (9/10 J.)</span></div>
+    </div>
+    <div class="water-bar">
+      <div><b>💧 Gieß-Check: ${wGlobal.x}</b><div style="font-size:11px;color:var(--mut)">Letzte 3 Tage: ${FC.rainPast3.toFixed(1)} mm · Nächste 3 Tage: ${FC.rainNext3.toFixed(1)} mm</div></div>
+      <button class="water-btn ${wateredToday?"done":""}" id="waterToggle">${wateredToday?"✓ Heute gegossen":"Als gegossen markieren"}</button>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="tabs">${[["all","Alle"],["now","Jetzt & bald"],["u","Überraschend"]].map(([k,l])=>`<button data-f="${k}" class="${filter==k?"on":""}">${l}</button>`).join("")}</div>
+    <input class="search-mini" id="srch" placeholder="Pflanze filtern …" value="${searchQ.replace(/"/g,"&quot;")}">
+  </div>
+
+  <div class="card cal"><div class="g">
+    <div class="mh"><span>Kultur</span>${MN.map(m=>`<span>${m}</span>`).join("")}</div>
+    ${list.map(x=>{
+      const{p,r,s}=x,idx=ALL.indexOf(x),isOpen=openSet.has(idx);
+      const lockBar=r.blockedDays?`<i class="b wlock" style="left:${pos(TD)}%;width:${Math.max(1.5,r.blockedDays/365*100).toFixed(2)}%"></i>`:"";
+      return`<div class="r ${isOpen?"o":""}" data-i="${idx}">
+        <div class="nm"><em>${p[1]}</em><div>${p[0]}${p[9]?" ★":""}<small class="k-${s.k}">${s.x}</small></div></div>
+        <div class="t">
+          <i class="td" style="left:${pos(TD)}%"></i>
+          ${r.vor.map(w=>bar(w,"v")).join("")}
+          ${r.runs.map(w=>bar(w,"s")).join("")}
+          ${lockBar}
+          ${r.har.map(w=>bar(w,"h")).join("")}
+          <i class="d" style="left:calc(${pos(r.effStart)}% - 2.5px)" title="Perfekter Start: ${fmt(r.effStart)}"></i>
+        </div>
+        <div class="dt">
+          ${renderPhaseTracker(x)}
+          <b>Bester Start: ${fmt(r.effStart)}</b> · passt in ${Math.round(r.prob*100)} % der letzten ${C.n} Jahre
+          ${r.blockedDays?`<br><span style="color:var(--w)">Forecast-Bremse: Start um +${r.blockedDays} Tage verschoben</span>`:""}
+          <br>${p[2]=="s"?"Säen":"Pflanzen"}: ${r.runs.map(w=>fmt(w[0])+" – "+fmt(w[1])).join(" · ")}
+          ${r.vor.length?`<br>Vorziehen ab ${fmt(r.vor[0][0])}`:""}
+          ${r.har.length?`<br>Ernte ca. ${fmt(r.har[0][0])} – ${fmt(r.har[0][1])}`:""}
+          <br>Bedingung: Boden ≥ ${p[3]} °C${p[7]?`, ≤ ${p[7]} °C`:""}${p[4]?", nach letztem Frost":""}
+        </div>
+      </div>`;
+    }).join("")}
+  </div></div>
+
+  <div class="mob-list">
+    ${list.map(x=>{
+      const{p,r,s}=x,idx=ALL.indexOf(x),isOpen=openSet.has(idx);
+      return`<div class="m-card ${isOpen?"o":""}" data-i="${idx}">
+        <div class="m-top">
+          <div class="m-name"><em>${p[1]}</em><div>${p[0]}${p[9]?" ★":""}<div class="m-sub k-${s.k}">${s.x||`Ab ${fmt(r.effStart)}`}</div></div></div>
+          <span style="font-size:12px;color:var(--mut)">${isOpen?"▲":"▼"}</span>
+        </div>
+        ${renderPhaseTracker(x)}
+        <div class="m-dt">
+          <b>Bester Start: ${fmt(r.effStart)}</b> (${Math.round(r.prob*100)} % Sicherheit)<br>
+          ${p[2]=="s"?"Säen":"Pflanzen"}: ${r.runs.map(w=>fmt(w[0])+" – "+fmt(w[1])).join(" · ")}
+          ${r.har.length?`<br>Ernte ca. ${fmt(r.har[0][0])} – ${fmt(r.har[0][1])}`:""}
+        </div>
+      </div>`;
+    }).join("")}
+  </div>
+
+  <div class="leg">
+    <span><i style="background:var(--v)"></i>Vorziehen</span>
+    <span><i style="background:var(--gr)"></i>Säen / Pflanzen</span>
+    <span><i style="background:var(--o)"></i>Ernte (Peak → Auslauf)</span>
+    <span>⚪ sicherer Start</span>
+    <span>★ Herbst-/Überwinterungskultur</span>
+  </div>`;
+
+  const srch=$("#srch");
+  if(srch)srch.oninput=e=>{searchQ=e.target.value;const posC=e.target.selectionStart;render();const ns=$("#srch");if(ns){ns.focus();ns.setSelectionRange(posC,posC)}};
+  const wb=$("#waterToggle");
+  if(wb)wb.onclick=()=>{const cur=LS.g("gm_watered")===todayStr();LS.s("gm_watered",cur?"":todayStr());render()};
 }
-async function load(lat,lon,name){
-  $("#ort").textContent=name;$("#app").innerHTML='<div class="card msg">Lade 20 Jahre Wetterdaten …</div>';
+
+async function load(lat,lon,name,silent=false){
+  CUR_LOC={lat,lon,name};
+  $("#ort").textContent=name;
+  document.title=`${name} · Pflanzkalender`;
+  const key=`gm_arch_${lat.toFixed(2)}_${lon.toFixed(2)}`;
+  const fcKey=`gm_fc_${lat.toFixed(2)}_${lon.toFixed(2)}`;
+  const y1=new Date().getFullYear()-1;
+
+  // Stale-While-Revalidate: Sofort aus Cache zeichnen
+  let arch=await IDB.g(key)||LS.g(key);
+  let fcCache=LS.g(fcKey);
+  if(arch && fcCache && !silent){
+    C=climate(arch.d.time,arch.d.temperature_2m_min,arch.d.temperature_2m_mean);
+    FC=fcCache.fc;lastSync=fcCache.t;TD=doyOf(todayStr());
+    ALL=P.map(p=>{const r=calc(p);return{p,r,s:status(p,r)}});
+    render();updateLiveBadge(false);
+  }
+
   try{
-    const key="gm_"+lat.toFixed(2)+"_"+lon.toFixed(2),y1=new Date().getFullYear()-1;let c=LS.g(key);
-    if(!c||Date.now()-c.t>2592e6||c.y!=y1){
+    if(!arch || Date.now()-arch.t>2592e6 || arch.y!=y1){
       const a=await j(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${y1-19}-01-01&end_date=${y1}-12-31&daily=temperature_2m_min,temperature_2m_mean&timezone=auto`);
-      c={t:Date.now(),y:y1,d:a.daily};LS.s(key,c)}
-    const f=await j(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_min,temperature_2m_mean&past_days=7&forecast_days=10&timezone=auto`);
-    C=climate(c.d.time,c.d.temperature_2m_min,c.d.temperature_2m_mean);
-    const mu=f.daily.temperature_2m_mean.slice(1,8).filter(v=>v!=null),mi=f.daily.temperature_2m_min.slice(7).filter(v=>v!=null);
-    FC={m7:mu.reduce((s,v)=>s+v,0)/mu.length,min10:Math.min(...mi)};
-    TD=doyOf(new Date().toLocaleDateString("sv"));
-    ALL=P.map(p=>{const r=calc(p);return{p,r,s:status(p,r)}});render();
-  }catch(e){$("#app").innerHTML=`<div class="card msg">Daten konnten nicht geladen werden (${e.message}). Bitte Verbindung prüfen und erneut versuchen.</div>`}
+      arch={t:Date.now(),y:y1,d:a.daily};
+      await IDB.s(key,arch);
+    }
+    const f=await j(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_min,temperature_2m_mean,precipitation_sum&past_days=3&forecast_days=10&timezone=auto`);
+    C=climate(arch.d.time,arch.d.temperature_2m_min,arch.d.temperature_2m_mean);
+    const mu=f.daily.temperature_2m_mean.slice(0,7).filter(v=>v!=null);
+    const mi=f.daily.temperature_2m_min.slice(3).filter(v=>v!=null);
+    const rainPast3=f.daily.precipitation_sum.slice(0,3).reduce((s,v)=>s+(v||0),0);
+    const rainNext3=f.daily.precipitation_sum.slice(3,6).reduce((s,v)=>s+(v||0),0);
+    FC={m7:mu.reduce((s,v)=>s+v,0)/mu.length,min10:Math.min(...mi),rainPast3,rainNext3};
+    lastSync=Date.now();
+    LS.s(fcKey,{t:lastSync,fc:FC});
+    TD=doyOf(todayStr());
+    ALL=P.map(p=>{const r=calc(p);return{p,r,s:status(p,r)}});
+    render();updateLiveBadge(false);
+  }catch(e){
+    if(C&&FC){updateLiveBadge(true)}
+    else{$("#app").innerHTML=`<div class="card msg">Daten konnten nicht geladen werden (${e.message}). Bitte Verbindung prüfen.</div>`;updateLiveBadge(true)}
+  }
 }
-$("#f").onsubmit=async e=>{e.preventDefault();const q=$("#q").value.trim();if(!q)return;
-  try{const g=await j(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=de&format=json`);
-    const r=(g.results||[]).find(x=>x.country_code=="DE")||(g.results||[])[0];if(!r)throw Error("Ort nicht gefunden");
-    const o={lat:r.latitude,lon:r.longitude,name:r.name};LS.s("gm_loc",o);load(o.lat,o.lon,o.name)}
-  catch(err){$("#app").innerHTML=`<div class="card msg">${err.message}</div>`}};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filter=b.dataset.f;render();return}const r=e.target.closest(".r");if(r)r.classList.toggle("o")});
-const L=LS.g("gm_loc")||{lat:51.6167,lon:7.5233,name:"Lünen"};load(L.lat,L.lon,L.name);
+
+$("#f").onsubmit=async e=>{
+  e.preventDefault();const q=$("#q").value.trim();if(!q)return;
+  try{
+    const g=await j(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=de&format=json`);
+    const r=(g.results||[]).find(x=>x.country_code=="DE")||(g.results||[])[0];
+    if(!r)throw Error("Ort nicht gefunden");
+    const o={lat:r.latitude,lon:r.longitude,name:r.name};
+    LS.s("gm_loc",o);openSet.clear();load(o.lat,o.lon,o.name);
+  }catch(err){$("#app").innerHTML=`<div class="card msg">${err.message}</div>`}
+};
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-f]");
+  if(b){filter=b.dataset.f;render();return}
+  const r=e.target.closest("[data-i]");
+  if(r){
+    const idx=Number(r.dataset.i);
+    if(openSet.has(idx))openSet.delete(idx);else openSet.add(idx);
+    r.classList.toggle("o");
+  }
+});
+
+// Live Auto-Sync ohne F5 (alle 20 Min, beim Zurückkehren, bei Online-Event & Mitternacht)
+setInterval(()=>{if(CUR_LOC)load(CUR_LOC.lat,CUR_LOC.lon,CUR_LOC.name,true)},1200000);
+setInterval(()=>{updateLiveBadge(!navigator.onLine);const nowD=doyOf(todayStr());if(nowD!==TD&&C&&FC){TD=nowD;ALL=P.map(p=>{const r=calc(p);return{p,r,s:status(p,r)}});render()}},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&CUR_LOC&&Date.now()-lastSync>900000)load(CUR_LOC.lat,CUR_LOC.lon,CUR_LOC.name,true)});
+window.addEventListener("online",()=>{if(CUR_LOC)load(CUR_LOC.lat,CUR_LOC.lon,CUR_LOC.name,true)});
+window.addEventListener("offline",()=>updateLiveBadge(true));
+
+const L=LS.g("gm_loc")||{lat:51.6167,lon:7.5233,name:"Lünen"};
+load(L.lat,L.lon,L.name);
 </script>
 </body>
 </html>
