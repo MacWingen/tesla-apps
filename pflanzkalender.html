@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06120d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Pflanzkalender · Gartenmanager</title>
+<title>Gartenmanager · Vollautomatisiert</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
 <style>
 :root{
@@ -29,10 +29,10 @@ body{
              radial-gradient(70% 30% at 100% 5%,rgba(200,255,94,.11),transparent 70%),var(--bg);
   min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) 12px max(40px,env(safe-area-inset-bottom))
 }
-main{max-width:1120px;margin:auto}
+main{max-width:1160px;margin:auto}
 header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .logo{width:42px;height:42px;border-radius:14px;background:var(--gr);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 22px -8px #2cf5a0;flex-shrink:0}
-.title-wrap{flex:1;min-width:160px}
+.title-wrap{flex:1;min-width:170px}
 h1{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .live-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--mut);margin-top:3px}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
@@ -45,9 +45,10 @@ form button{background:var(--gr);color:#04241a;font-weight:800;border-radius:12p
 .card{background:var(--s);border:1px solid var(--l);border-radius:22px;padding:16px;margin-bottom:12px;backdrop-filter:blur(10px)}
 .hero{background:radial-gradient(120% 140% at 100% 0,rgba(44,245,160,.24),transparent 60%),var(--s)}
 .hero small{color:var(--mut);font-weight:600;display:block}
-.hero h2{font-size:clamp(21px,5.5vw,29px);font-weight:800;letter-spacing:-.03em;margin:4px 0 10px}
+.hero h2{font-size:clamp(21px,5.2vw,29px);font-weight:800;letter-spacing:-.03em;margin:4px 0 10px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{background:var(--l);border-radius:99px;padding:6px 11px;font-weight:700;font-size:12.5px}
+.chip.veto{background:rgba(255,107,107,.16);border:1px solid rgba(255,107,107,.35);color:#ffd2d2}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-top:14px}
 .kpi div{background:var(--l);border-radius:14px;padding:10px 12px}
 .kpi b{display:block;font-size:18px;font-weight:800;line-height:1.2}
@@ -56,48 +57,69 @@ form button{background:var(--gr);color:#04241a;font-weight:800;border-radius:12p
 .water-bar b{font-size:13.5px}
 .water-btn{background:var(--l);color:var(--ink);border:1px solid var(--l);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;min-height:36px}
 .water-btn.done{background:var(--b);color:#041e29;border-color:transparent}
+.soil-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--l)}
+.soil-bar label{font-size:12px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:6px}
+.soil-bar select{background:var(--bg-solid);color:var(--ink);border:1px solid var(--l);border-radius:9px;padding:5px 9px;font:inherit;font-size:12px}
 .controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{background:var(--s);border:1px solid var(--l);color:var(--mut);border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px;min-height:38px}
+.tabs button{background:var(--s);border:1px solid var(--l);color:var(--mut);border-radius:99px;padding:7px 13px;font-weight:700;font-size:12.5px;min-height:36px}
 .tabs .on{background:var(--gr);color:#04241a;border-color:transparent}
-.search-mini{max-width:220px;padding:7px 12px;font-size:13px;border-radius:99px;min-height:38px}
+.search-mini{max-width:220px;padding:7px 12px;font-size:13px;border-radius:99px;min-height:36px}
 
 /* Desktop Jahres-Kalender */
 .cal{overflow-x:auto;padding:0}
-.g{min-width:800px}
-.mh{display:grid;grid-template-columns:148px repeat(12,1fr);font-size:11px;font-weight:700;color:var(--mut);padding:10px 0;border-bottom:1px solid var(--l)}
+.g{min-width:840px}
+.mh{display:grid;grid-template-columns:172px repeat(12,1fr);font-size:11px;font-weight:700;color:var(--mut);padding:10px 0;border-bottom:1px solid var(--l)}
 .mh span{text-align:center}
 .mh span:first-child{text-align:left;padding-left:12px;position:sticky;left:0;background:var(--bg-solid);z-index:3}
-.r{display:grid;grid-template-columns:148px 1fr;border-top:1px solid var(--l);cursor:pointer;transition:background .15s}
+.r{display:grid;grid-template-columns:172px 1fr;border-top:1px solid var(--l);cursor:pointer;transition:background .15s}
 .r:hover{background:rgba(255,255,255,.04)}
 .nm{position:sticky;left:0;z-index:2;background:var(--bg-solid);padding:10px 10px 10px 12px;font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;line-height:1.15;border-right:1px solid var(--l)}
 .nm em{font-style:normal;font-size:19px}
 .nm small{display:block;font-size:10.5px;font-weight:700;margin-top:2px}
+.cat-tag{display:inline-block;font-size:9.5px;font-weight:700;color:var(--mut);background:var(--l);border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:middle}
 .k-now{color:var(--ok)}.k-soon{color:var(--o)}.k-warn{color:var(--w)}.k-vor{color:var(--v)}
-.t{position:relative;height:48px;background:linear-gradient(90deg,var(--l) 1px,transparent 1px) 0 0/8.333% 100%}
-.b{position:absolute;top:16px;height:16px;border-radius:99px}
+.t{position:relative;height:50px;background:linear-gradient(90deg,var(--l) 1px,transparent 1px) 0 0/8.333% 100%}
+.b{position:absolute;top:17px;height:16px;border-radius:99px}
 .b.v{background:var(--v);opacity:.85}
 .b.s{background:var(--gr);box-shadow:0 0 10px rgba(44,245,160,.45)}
 .b.h{background:var(--o);opacity:.9}
-.b.wlock{background:rgba(255,107,107,.45);border:1px solid rgba(255,107,107,.7)}
-.d{position:absolute;top:9px;width:5px;height:30px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff;z-index:2}
-.td{position:absolute;top:0;bottom:0;width:2px;background:var(--w);z-index:3}
-.dt{display:none;grid-column:1/-1;padding:12px 14px 16px;color:var(--mut);line-height:1.55;position:sticky;left:0;width:min(100vw - 28px,760px);border-top:1px dashed var(--l);background:rgba(0,0,0,.18)}
+.b.wlock{background:rgba(255,107,107,.45);border:1px solid rgba(255,107,107,.75)}
+.d{position:absolute;top:10px;width:3px;height:30px;border-radius:2px;background:#eafff2;box-shadow:0 0 8px rgba(44,245,160,.85);z-index:2}
+.td{position:absolute;top:0;bottom:0;width:2px;background:var(--b);box-shadow:0 0 6px var(--b);z-index:3}
+.dt{display:none;grid-column:1/-1;padding:12px 14px 16px;color:var(--mut);line-height:1.55;position:sticky;left:0;width:min(100vw - 28px,820px);border-top:1px dashed var(--l);background:rgba(0,0,0,.18)}
 .o .dt{display:block}
 .dt b{color:var(--ink)}
 
-/* 1-Balken-Phasen-Tracker (Download-/Risiko-Balken) */
-.phase-box{margin:10px 0 12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--l)}
-.phase-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-bottom:8px;flex-wrap:wrap}
-.phase-track{position:relative;height:20px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);display:flex}
-.seg-red{height:100%;background:repeating-linear-gradient(45deg,rgba(255,107,107,.78),rgba(255,107,107,.78) 6px,rgba(255,107,107,.52) 6px,rgba(255,107,107,.52) 12px)}
+/* Mission-Bar (Variante A) */
+.phase-box{margin:8px 0 12px;padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--l)}
+.phase-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-bottom:10px;flex-wrap:wrap}
+.phase-mode-btn{background:var(--l);color:var(--ink);border-radius:99px;padding:3px 9px;font-size:10.5px;font-weight:700;cursor:pointer;border:1px solid var(--l)}
+.phase-mode-btn:hover{border-color:#2cf5a0}
+.mbar-wrap{position:relative;padding-top:22px;padding-bottom:2px}
+.mbar-pill{position:absolute;top:0;transform:translateX(-50%);background:var(--b);color:#041e29;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 8px rgba(76,201,240,.45);z-index:4;pointer-events:none}
+.mbar-pill::after{content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid var(--b)}
+.phase-track{position:relative;height:18px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);display:flex}
+.seg-red{height:100%;background:repeating-linear-gradient(45deg,rgba(255,107,107,.82),rgba(255,107,107,.82) 6px,rgba(255,107,107,.5) 6px,rgba(255,107,107,.5) 12px)}
 .seg-grn{height:100%;background:linear-gradient(90deg,#2cf5a0,#c8ff5e)}
-.seg-har{height:100%;background:linear-gradient(90deg,#ffb347 0%,#ffb347 55%,rgba(255,179,71,.22) 100%)}
-.phase-fill{position:absolute;top:0;bottom:0;left:0;background:rgba(255,255,255,.14);border-right:2px solid #fff;pointer-events:none}
-.phase-peak{position:absolute;top:-2px;bottom:-2px;width:4px;border-radius:2px;background:#fff;box-shadow:0 0 10px #fff;z-index:3}
-.phase-labels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:5px}
+.seg-har{height:100%;background:linear-gradient(90deg,#ffb347 0%,#ffb347 58%,rgba(255,179,71,.22) 100%)}
+.phase-fill{position:absolute;top:0;bottom:0;left:0;background:rgba(255,255,255,.16);pointer-events:none}
+.mbar-diamond{position:absolute;top:-5px;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:#eafff2;border:2px solid #06120d;box-shadow:0 0 8px rgba(44,245,160,.9);z-index:5;pointer-events:none}
+.phase-labels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:6px;gap:6px;flex-wrap:wrap}
 .w-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--l)}
 .w-badge.no{color:var(--b)}.w-badge.light{color:var(--o)}.w-badge.yes{color:var(--w)}
+
+/* Info-Grid für Saattiefe, Start-Modus & 2 Tipps */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.misch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.misch-ok{background:rgba(44,245,160,.08);border:1px solid rgba(44,245,160,.28);border-radius:12px;padding:9px 11px;font-size:12px;color:var(--mut)}
+.misch-bad{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.28);border-radius:12px;padding:9px 11px;font-size:12px;color:var(--mut)}
+.misch-ok b{display:block;color:var(--ok);font-size:11.5px;margin-bottom:2px}
+.misch-bad b{display:block;color:var(--w);font-size:11.5px;margin-bottom:2px}
+.tip-card{background:rgba(255,255,255,.04);border:1px solid var(--l);border-radius:12px;padding:9px 11px;font-size:12px;color:var(--mut)}
+.tip-card b{display:block;color:var(--ink);font-size:11.5px;margin-bottom:2px}
+.tip-card ul{padding-left:16px;margin:2px 0 0}
+.tip-card li{margin-bottom:2px}
 
 /* Mobile Karten-Ansicht (<720px) */
 .mob-list{display:none;flex-direction:column;gap:10px}
@@ -114,6 +136,12 @@ form button{background:var(--gr);color:#04241a;font-weight:800;border-radius:12p
   .search-mini{max-width:100%;width:100%}
 }
 
+.plan-box{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--l)}
+.plan-box h3{font-size:13px;font-weight:800;margin-bottom:8px;letter-spacing:-.01em}
+.plan-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.plan-item{background:rgba(255,255,255,.04);border:1px solid var(--l);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.4}
+.plan-item b{display:block;color:var(--ink);font-size:12.5px}
+.plan-item span{color:var(--mut)}
 .leg{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:12px;font-weight:600;padding:6px 4px 0}
 .leg i{display:inline-block;width:16px;height:8px;border-radius:9px;margin-right:5px;vertical-align:middle}
 .msg{padding:30px;text-align:center;color:var(--mut)}
@@ -124,7 +152,7 @@ form button{background:var(--gr);color:#04241a;font-weight:800;border-radius:12p
 <header>
   <div class="logo">🌱</div>
   <div class="title-wrap">
-    <h1 id="ort">Pflanzkalender</h1>
+    <h1 id="ort">Gartenmanager</h1>
     <div class="live-badge"><i class="live-dot" id="liveDot"></i><span id="liveTxt">Initialisiere …</span></div>
   </div>
   <form id="f">
@@ -135,25 +163,138 @@ form button{background:var(--gr);color:#04241a;font-weight:800;border-radius:12p
 <div id="app"><div class="card msg">Lade 20 Jahre Wetterdaten & Live-Vorhersage …</div></div>
 </main>
 <script>
-// n=Name, e=Emoji, t=s(säen)/p(pflanzen), T=Min-Boden°C, F=frostempfindlich, D=Tage bis Ernte, W=Wochen Vorzucht, X=Max-Temp, u=Überraschend, a=Herbstkultur, wb=Wasserbedarf(1-3)
+/*
+  Objekt-Modell für 300 m² Schrebergarten (Gemüse, Kräuter, Blumen & Gründüngung)
+  cat: "gem" | "kr" | "bl"
+  t: "s" (säen) | "p" (pflanzen)
+  T: Min-Boden °C (7-Tage-Mittel)
+  F: 1 = frostempfindlich, 0 = frosthart/robust
+  D: Tage bis Ernte/Blüte (0 bei Herbst-/Mehrjahreskultur)
+  W: Wochen Vorzucht
+  X: Max-Temp (Schossen/Hitze), 0 = offen
+  u: 1 = Überraschend / Spezial
+  a: 1 = Herbstkultur (Cutoff Ende November)
+  wb: Wasserbedarf 1=niedrig, 2=mittel, 3=hoch
+  depth: Saattiefe / Pflanztiefe
+  startMode: Start-Empfehlung (z. B. Mini-Gewächshaus mit Deckel)
+  zone: 300-m²-Bereich
+  tips: [Tipp 1, Tipp 2]
+*/
 const P=[
-  ["Tomate","🍅","p",12,1,85,6,0,0,0,3],["Paprika","🫑","p",14,1,100,8,0,0,0,3],["Gurke","🥒","p",14,1,60,4,0,0,0,3],["Zucchini","🥒","p",12,1,55,3,0,0,0,2],
-  ["Kürbis","🎃","p",12,1,110,4,0,0,0,2],["Zuckermais","🌽","s",12,1,100,0,0,0,0,2],["Buschbohne","🫛","s",12,1,65,0,0,0,0,2],["Erbse","🫛","s",5,0,80,0,18,0,0,2],
-  ["Möhre","🥕","s",7,0,100,0,0,0,0,1],["Radieschen","🔴","s",5,0,30,0,18,0,0,2],["Pflücksalat","🥬","s",6,0,50,0,18,0,0,2],["Spinat","🥬","s",4,0,50,0,16,0,0,2],
-  ["Kohlrabi","🥬","p",7,0,65,4,20,0,0,2],["Brokkoli","🥦","p",8,0,90,5,20,0,0,2],["Rosenkohl","🥦","p",8,0,150,6,20,0,0,2],["Mangold","🥬","s",8,0,70,0,0,0,0,2],
-  ["Rote Bete","🟣","s",8,0,90,0,0,0,0,1],["Kartoffel","🥔","p",8,1,110,0,0,0,0,2],["Zwiebel","🧅","p",6,0,120,0,0,0,0,1],["Basilikum","🌿","p",14,1,40,4,0,0,0,2],
-  ["Knoblauch","🧄","p",3,0,0,0,13,0,1,1],["Feldsalat","🌱","s",4,0,0,0,15,0,1,1],
-  ["Süßkartoffel","🍠","p",15,1,130,8,0,1,0,2],["Edamame","🫛","s",13,1,90,0,0,1,0,2],["Melone","🍈","p",15,1,100,6,0,1,0,3],
-  ["Physalis","🟠","p",14,1,120,8,0,1,0,2],["Pak Choi","🥬","s",8,0,45,0,20,1,0,2]
+  // --- GEMÜSE ---
+  {n:"Chili",e:"🌶️",cat:"gem",t:"p",T:15,F:1,D:110,W:10,X:0,u:1,a:0,wb:3,depth:"0,5 cm",startMode:"Mini-Gewächshaus mit Deckel",zone:"Sonniges Beet / Kübel",tips:["Keimt am besten bei 24–28 °C konstant feucht unterm Deckel.","Nach dem Auflaufen Deckel täglich lüften/abnehmen, sonst Schimmel & Geilwuchs."]},
+  {n:"Tomate",e:"🍅",cat:"gem",t:"p",T:12,F:1,D:85,W:6,X:0,u:0,a:0,wb:3,depth:"0,5–1 cm",startMode:"Mini-Gewächshaus mit Deckel",zone:"Starkzehrer-Beet",tips:["Ab dem 2. echten Blattpaar pikieren und etwas tiefer setzen.","Beim Auspflanzen vor Regen von oben schützen (Braunfäule)."]},
+  {n:"Paprika",e:"🫑",cat:"gem",t:"p",T:14,F:1,D:100,W:8,X:0,u:0,a:0,wb:3,depth:"0,5 cm",startMode:"Mini-Gewächshaus mit Deckel",zone:"Starkzehrer-Beet",tips:["Braucht lange Vorlaufzeit (Feb/Mär) und helle Wärme.","Erste Königsblüte oft ausbrechen für kräftigeren Wuchs."]},
+  {n:"Gurke",e:"🥒",cat:"gem",t:"p",T:14,F:1,D:60,W:4,X:0,u:0,a:0,wb:3,depth:"1–2 cm",startMode:"Mini-Gewächshaus (Einzeltöpfe)",zone:"Starkzehrer / Rankhilfe",tips:["Einzeln im Topf vorziehen – mag kein Pikieren der Wurzeln.","Erst nach den Eisheiligen raus, mit warmem Wasser gießen."]},
+  {n:"Zucchini",e:"🥒",cat:"gem",t:"p",T:12,F:1,D:55,W:3,X:0,u:0,a:0,wb:2,depth:"2 cm",startMode:"Einzeltöpfe hell",zone:"Starkzehrer-Beet",tips:["Genug Abstand (ca. 1 m) lassen für Luftzirkulation.","Früchte jung (15–20 cm) ernten, dann trägt sie dauerhaft."]},
+  {n:"Kürbis",e:"🎃",cat:"gem",t:"p",T:12,F:1,D:110,W:4,X:0,u:0,a:0,wb:2,depth:"2–3 cm",startMode:"Einzeltöpfe hell",zone:"Rand / Kompostnähe",tips:["Samen hochkant stecken, damit er nicht fault.","Braucht viel Platz und nährstoffreichen Boden."]},
+  {n:"Zuckermais",e:"🌽",cat:"gem",t:"s",T:12,F:1,D:100,W:0,X:0,u:0,a:0,wb:2,depth:"3–4 cm",startMode:"Direktsaat im Block",zone:"Starkzehrer-Beet",tips:["In Blöcken (min. 4×4) statt in einer Reihe setzen (Windbestäubung).","Gleichmäßig feucht halten, sobald die Kolben kommen."]},
+  {n:"Buschbohne",e:"🫛",cat:"gem",t:"s",T:12,F:1,D:65,W:0,X:0,u:0,a:0,wb:2,depth:"2–3 cm",startMode:"Direktsaat in Nestern",zone:"Mittel-/Schwachzehrer",tips:["In Trupps zu 4–5 Bohnen legen, nicht zu tief.","Keimt nur in warmem Boden zuverlässig – bei Nässe Kälte-Risiko."]},
+  {n:"Erbse",e:"🫛",cat:"gem",t:"s",T:5,F:0,D:80,W:0,X:18,u:0,a:0,wb:2,depth:"3–4 cm",startMode:"Direktsaat",zone:"Schwachzehrer / Rankgitter",tips:["Verträgt leichten Frost und mag kühles Frühjahr.","Samen vorher 12 Std. in lauwarmem Wasser einweichen."]},
+  {n:"Möhre",e:"🥕",cat:"gem",t:"s",T:7,F:0,D:100,W:0,X:0,u:0,a:0,wb:1,depth:"1 cm",startMode:"Direktsaat (lockerer Boden)",zone:"Mittelzehrer-Beet",tips:["Erde steinfrei lockern, sonst wachsen sie krumm.","Bis zum Auflaufen (2–3 Wochen) dauerhaft feucht halten."]},
+  {n:"Radieschen",e:"🔴",cat:"gem",t:"s",T:5,F:0,D:30,W:0,X:18,u:0,a:0,wb:2,depth:"0,5–1 cm",startMode:"Direktsaat",zone:"Lückenfüller / Mischkultur",tips:["Alle 2 Wochen klein nachsäen statt alles auf einmal.","Gleichmäßig gießen, sonst werden sie scharf oder pelzig."]},
+  {n:"Pflücksalat",e:"🥬",cat:"gem",t:"s",T:6,F:0,D:50,W:0,X:18,u:0,a:0,wb:2,depth:"0,5 cm (Lichtkeimer)",startMode:"Direktsaat oder Schale",zone:"Beet / Hochbeet",tips:["Nur leicht andrücken, kaum mit Erde bedecken.","Immer nur die äußeren Blätter ernten."]},
+  {n:"Spinat",e:"🥬",cat:"gem",t:"s",T:4,F:0,D:50,W:0,X:16,u:0,a:0,wb:2,depth:"1–2 cm",startMode:"Direktsaat",zone:"Mittelzehrer-Beet",tips:["Ideal für Frühling oder Spätsommer – im Hochsommer schießt er.","Boden zwischen den Reihen mulchen."]},
+  {n:"Kohlrabi",e:"🥬",cat:"gem",t:"p",T:7,F:0,D:65,W:4,X:20,u:0,a:0,wb:2,depth:"0,5–1 cm",startMode:"Vorzucht hell",zone:"Mittelzehrer-Beet",tips:["Nicht zu tief pflanzen – die Knolle bildet sich über der Erde.","Insektenschutznetz hilft gegen Kohlfliege."]},
+  {n:"Brokkoli",e:"🥦",cat:"gem",t:"p",T:8,F:0,D:90,W:5,X:20,u:0,a:0,wb:2,depth:"1 cm",startMode:"Vorzucht hell",zone:"Starkzehrer-Beet",tips:["Vor der Blüte schneiden, dann treiben oft noch Seitentriebe.","Gute Bodenfeuchte verhindert verfrühtes Aufblühen."]},
+  {n:"Rosenkohl",e:"🥦",cat:"gem",t:"p",T:8,F:0,D:150,W:6,X:20,u:0,a:0,wb:2,depth:"1 cm",startMode:"Vorzucht hell",zone:"Starkzehrer-Beet",tips:["Wird nach dem ersten Frost milder und nussiger.","Windgeschützt setzen oder abstützen."]},
+  {n:"Mangold",e:"🥬",cat:"gem",t:"s",T:8,F:0,D:70,W:0,X:0,u:0,a:0,wb:2,depth:"2 cm",startMode:"Direktsaat",zone:"Mittelzehrer-Beet",tips:["Nach der Keimung auf ca. 30 cm Abstand vereinzeln.","Außenblätter laufend schneiden, Herz stehen lassen."]},
+  {n:"Rote Bete",e:"🟣",cat:"gem",t:"s",T:8,F:0,D:90,W:0,X:0,u:0,a:0,wb:1,depth:"2 cm",startMode:"Direktsaat",zone:"Mittelzehrer-Beet",tips:["Jeder „Samen“ ist ein Knäuel – nach dem Aufgang vereinzeln.","Gleichmäßig gießen gegen Risse."]},
+  {n:"Kartoffel",e:"🥔",cat:"gem",t:"p",T:8,F:1,D:110,W:0,X:0,u:0,a:0,wb:2,depth:"8–10 cm",startMode:"Knolle vorgekeimt",zone:"Starkzehrer-Beet",tips:["Ab ca. 15 cm Wuchshöhe regelmäßig anhäufeln.","Erst bei abtrocknendem Boden legen, sonst Fäulnis."]},
+  {n:"Zwiebel",e:"🧅",cat:"gem",t:"p",T:6,F:0,D:120,W:0,X:0,u:0,a:0,wb:1,depth:"2–3 cm (Spitze sichtbar)",startMode:"Steckzwiebeln direkt",zone:"Schwachzehrer / Mischkultur",tips:["Super neben Möhren (halten sich gegenseitig Schädlinge fern).","Kein frischer Mist – mögen lockeren Boden."]},
+  {n:"Knoblauch",e:"🧄",cat:"gem",t:"p",T:3,F:0,D:0,W:0,X:13,u:0,a:1,wb:1,depth:"4–5 cm (Spitze oben)",startMode:"Zehen im Herbst stecken",zone:"Schwachzehrer-Beet",tips:["Regulär Sep–Nov stecken; im Dezember nur noch bei offenem Boden als Notlösung.","Keine Staunässe, sonst faulen die Zehen über Winter."]},
+  {n:"Feldsalat",e:"🌱",cat:"gem",t:"s",T:4,F:0,D:0,W:0,X:15,u:0,a:1,wb:1,depth:"0,5–1 cm",startMode:"Direktsaat (Herbst)",zone:"Lückenfüller / Beet",tips:["Winterhart – Ernte bis ins Frühjahr möglich.","Saatreihe fest andrücken für guten Bodenschluss."]},
+  {n:"Süßkartoffel",e:"🍠",cat:"gem",t:"p",T:15,F:1,D:130,W:8,X:0,u:1,a:0,wb:2,depth:"Trieb 8–10 cm",startMode:"Vortreiben warm / Steckling",zone:"Sonniges Hochbeet / Kübel",tips:["Erst pflanzen, wenn es nachts dauerhaft über 10 °C hat.","Ernte vor dem ersten richtigen Frost."]},
+  {n:"Edamame",e:"🫛",cat:"gem",t:"s",T:13,F:1,D:90,W:0,X:0,u:1,a:0,wb:2,depth:"2–3 cm",startMode:"Direktsaat (warm)",zone:"Sonniges Beet",tips:["Wärmeliebender als normale Buschbohnen.","Ernten, wenn die Hülsen prall, aber noch grün sind."]},
+  {n:"Melone",e:"🍈",cat:"gem",t:"p",T:15,F:1,D:100,W:6,X:0,u:1,a:0,wb:3,depth:"1–2 cm",startMode:"Mini-Gewächshaus (Einzeltöpfe)",zone:"Wärmster Platz / Schutz",tips:["Braucht volle Sonne und warmen, windgeschützten Platz.","Unter die reifende Frucht ein Brettchen/Stroh legen."]},
+  {n:"Physalis",e:"🟠",cat:"gem",t:"p",T:14,F:1,D:120,W:8,X:0,u:1,a:0,wb:2,depth:"0,5 cm (Lichtkeimer)",startMode:"Mini-Gewächshaus mit Deckel",zone:"Sonniges Beet / großer Kübel",tips:["Wächst breit – frühzeitig stützen.","Reif, wenn die Hülle trocken/papierartig wird."]},
+  {n:"Pak Choi",e:"🥬",cat:"gem",t:"s",T:8,F:0,D:45,W:0,X:20,u:1,a:0,wb:2,depth:"1 cm",startMode:"Direktsaat",zone:"Mittelzehrer / Spätsommer",tips:["Am besten für Frühling oder Spätsommer gegen Schossen.","Schneckenschutz einplanen."]},
+
+  // --- KRÄUTER ---
+  {n:"Schnittlauch",e:"🌿",cat:"kr",t:"p",T:5,F:0,D:40,W:4,X:0,u:0,a:0,wb:2,depth:"0,5–1 cm",startMode:"Saat oder Topfballen",zone:"Kräuter / Beetrand",tips:["Mehrjährig und völlig winterhart in NRW.","Tief schneiden regt frische, zarte Halme an."]},
+  {n:"Petersilie",e:"🌿",cat:"kr",t:"s",T:6,F:0,D:70,W:0,X:0,u:0,a:0,wb:2,depth:"1 cm",startMode:"Direktsaat (keimt langsam)",zone:"Kräuter / Halbschatten",tips:["Braucht 2–4 Wochen zum Keimen – Boden nie austrocknen lassen.","Zweijährig; nie 2 Jahre nacheinander auf denselben Platz."]},
+  {n:"Dill",e:"🌿",cat:"kr",t:"s",T:8,F:0,D:50,W:0,X:0,u:0,a:0,wb:2,depth:"0,5 cm (Lichtkeimer)",startMode:"Direktsaat",zone:"Kräuter / neben Gurken",tips:["Nicht umpflanzen – Pfahlwurzel mag kein Versetzen.","Für laufende Ernte alle 3 Wochen nachsäen."]},
+  {n:"Koriander",e:"🌿",cat:"kr",t:"s",T:9,F:0,D:45,W:0,X:20,u:0,a:0,wb:2,depth:"1 cm",startMode:"Direktsaat",zone:"Kräuter / Halbschatten",tips:["Schießt bei Sommerhitze schnell – lieber Frühling oder Spätsommer.","Frische Blätter vor der Blüte schneiden."]},
+  {n:"Basilikum",e:"🌿",cat:"kr",t:"p",T:14,F:1,D:40,W:4,X:0,u:0,a:0,wb:2,depth:"0,2 cm (Lichtkeimer)",startMode:"Mini-Gewächshaus mit Deckel",zone:"Kräuter / neben Tomaten",tips:["Samen nur andrücken, nicht mit Erde abdecken.","Nur über einem Blattpaar schneiden, dann verzweigt er sich."]},
+  {n:"Rosmarin",e:"🌿",cat:"kr",t:"p",T:10,F:1,D:0,W:0,X:0,u:0,a:0,wb:1,depth:"Steckling / Topfballen",startMode:"Jungpflanze / Kübel",zone:"Kräuter (Winterschutz)",tips:["Mag mageren, durchlässigen Boden (Sand/Splitt) – keine Staunässe.","Bei Dauerfrost im Kübel geschützt an die Laubenwand stellen."]},
+  {n:"Thymian",e:"🌿",cat:"kr",t:"p",T:8,F:0,D:0,W:6,X:0,u:0,a:0,wb:1,depth:"Lichtkeimer",startMode:"Jungpflanze / Saat",zone:"Kräuter / sonnig & trocken",tips:["Sehr genügsam – erst gießen, wenn die Erde trocken ist.","Nach der Blüte leicht zurückschneiden."]},
+  {n:"Salbei",e:"🌿",cat:"kr",t:"p",T:8,F:0,D:0,W:6,X:0,u:0,a:0,wb:1,depth:"0,5 cm",startMode:"Jungpflanze / Saat",zone:"Kräuter / sonnig",tips:["Winterhart, mag aber keine Winternässe.","Im Frühjahr nicht bis ins alte Holz schneiden."]},
+  {n:"Oregano",e:"🌿",cat:"kr",t:"p",T:8,F:0,D:0,W:6,X:0,u:0,a:0,wb:1,depth:"Lichtkeimer",startMode:"Jungpflanze / Saat",zone:"Kräuter / Bienenfreund",tips:["Starkes Aroma an vollsonnigem, eher magerem Standort.","Super Bienenweide im Hochsommer."]},
+  {n:"Minze",e:"🌿",cat:"kr",t:"p",T:5,F:0,D:0,W:0,X:0,u:0,a:0,wb:3,depth:"Topfballen / Rhizom",startMode:"Immer mit Wurzelsperre/Kübel",zone:"Kräuter / Halbschatten",tips:["Unbedingt im Kübel oder mit Rhizomsperre halten – wuchert sonst.","Mag es feuchter als mediterrane Kräuter."]},
+
+  // --- BLUMEN, BIENEN & GRÜNDÜNGUNG ---
+  {n:"Ringelblume",e:"🌼",cat:"bl",t:"s",T:7,F:0,D:60,W:0,X:0,u:0,a:0,wb:1,depth:"1–2 cm",startMode:"Direktsaat",zone:"Blumen / Beetrand",tips:["Verträgt leichten Frost und sät sich gern selbst aus.","Verbessert den Boden und lockt Nützlinge an."]},
+  {n:"Kapuzinerkresse",e:"🌺",cat:"bl",t:"s",T:11,F:1,D:55,W:3,X:0,u:0,a:0,wb:2,depth:"2 cm",startMode:"Direktsaat (oder Topf)",zone:"Blumen / Blattlaus-Ablenkung",tips:["Lockt Blattläuse weg von Gemüse und ist selbst essbar.","Nicht zu stark düngen, sonst nur Blätter statt Blüten."]},
+  {n:"Sonnenblume",e:"🌻",cat:"bl",t:"s",T:10,F:1,D:85,W:3,X:0,u:0,a:0,wb:2,depth:"2–3 cm",startMode:"Direktsaat / Einzeltöpfe",zone:"Blumen / Zaun & Sichtschutz",tips:["Früh vor Schnecken schützen, solange die Triebe zart sind.","Verblühte Köpfe im Herbst für Vögel stehen lassen."]},
+  {n:"Tagetes",e:"🌼",cat:"bl",t:"p",T:12,F:1,D:50,W:5,X:0,u:0,a:0,wb:2,depth:"0,5 cm",startMode:"Mini-Gewächshaus mit Deckel",zone:"Blumen / neben Tomaten",tips:["Die Wurzeln helfen gegen Bodenmüdigkeit/Nematoden.","Nach den Eisheiligen ins Beet."]},
+  {n:"Lavendel",e:"💜",cat:"bl",t:"p",T:8,F:0,D:0,W:0,X:0,u:0,a:0,wb:1,depth:"Topfballen / sandig",startMode:"Jungpflanze",zone:"Blumen / sonniger Rand",tips:["Volle Sonne und durchlässiger Boden – kaum düngen.","Rückschnitt nach der Blüte hält ihn kompakt."]},
+  {n:"Dahlie",e:"🌸",cat:"bl",t:"p",T:12,F:1,D:75,W:4,X:0,u:1,a:0,wb:2,depth:"5–8 cm (Knolle)",startMode:"Knolle nach Frost",zone:"Blumen / Prachtbeet",tips:["Im Mai setzen, im Herbst nach erstem Frost frostfrei einlagern.","Verblühtes ausputzen verlängert die Blüte bis Oktober."]},
+  {n:"Serradella",e:"🍀",cat:"bl",t:"s",T:8,F:0,D:0,W:0,X:0,u:1,a:1,wb:1,depth:"1–2 cm",startMode:"Direktsaat (Nachfrucht nach Ernte)",zone:"Gründüngung / Ruhefläche",tips:["Nach der Ernte (Aug–Okt) dick säen – bereitet den Boden mit Stickstoff vor.","Friert bei stärkerem Frost ab und legt sich als schützender Frostmulch über das Beet."]},
+  // --- MEHR GEMÜSE-KLASSIKER ---
+  {n:"Aubergine",e:"🍆",cat:"gem",t:"p",T:15,F:1,D:110,W:9,X:0,u:1,a:0,wb:3,depth:"0,5 cm",startMode:"Mini-Gewächshaus mit Deckel",zone:"Wärmster Platz / Gewächshaus",tips:["Braucht durchgehend Wärme und Schutz vor Wind.","Frucht ernten, wenn die Schale noch glänzt (nicht matt/braun)."]},
+  {n:"Lauch (Porree)",e:"🥬",cat:"gem",t:"p",T:7,F:0,D:130,W:8,X:0,u:0,a:0,wb:2,depth:"0,5 cm (tief einsetzen)",startMode:"Vorzucht / Jungpflanzen",zone:"Mittel-/Starkzehrer-Beet",tips:["Mit Pflanzholz tief setzen und beim Anhäufeln langen weißen Schaft ziehen.","Winterfeste Sorten bleiben im Beet, bis sie gebraucht werden."]},
+  {n:"Frühlingszwiebel",e:"🧅",cat:"gem",t:"s",T:6,F:0,D:65,W:0,X:0,u:0,a:0,wb:2,depth:"1 cm",startMode:"Direktsaat (Reihen)",zone:"Beetrand / Mischkultur",tips:["Alle 3–4 Wochen eine kleine Reihe nachsäen.","Keine Staunässe – lockerer Boden verhindert Fäulnis."]},
+  {n:"Stangenbohne",e:"🫛",cat:"gem",t:"s",T:12,F:1,D:75,W:0,X:0,u:0,a:0,wb:2,depth:"3 cm",startMode:"Direktsaat am Gerüst",zone:"Rankhilfe / Zaun",tips:["Erst nach sicherem Frost legen, sonst faulen die Kerne.","Regelmäßiges Pflücken hält den Ertrag bis in den Herbst hoch."]},
+  {n:"Topinambur",e:"🌻",cat:"gem",t:"p",T:5,F:0,D:150,W:0,X:0,u:1,a:0,wb:1,depth:"8–12 cm (Knolle)",startMode:"Knolle mit Sperre",zone:"Rand / Wurzelsperre Pflicht",tips:["Wuchert extrem – unbedingt mit Wurzelsperre oder im Großkübel setzen.","Knollen erst bei Bedarf ausgraben, sind frosthart."]},
+  {n:"Schwarzwurzel",e:"🪵",cat:"gem",t:"s",T:6,F:0,D:140,W:0,X:0,u:1,a:0,wb:2,depth:"2 cm",startMode:"Direktsaat (tief gelockert)",zone:"Tiefgründiges Beet",tips:["Boden tief lockern, sonst gabeln sich die Wurzeln.","Beim Putzen Handschuhe tragen (Milchsaft färbt stark)."]},
+  // --- MEHR KRÄUTER ---
+  {n:"Liebstöckel",e:"🌿",cat:"kr",t:"p",T:6,F:0,D:0,W:0,X:0,u:0,a:0,wb:2,depth:"Topfballen / Teilung",startMode:"Mehrjährig (genug Platz)",zone:"Kräuter / Hintergrund",tips:["Wird riesig (bis 2 m) – nicht zu eng an kleine Kräuter setzen.","Im Herbst zurückschneiden, treibt im Frühjahr zuverlässig aus."]},
+  {n:"Bohnenkraut",e:"🌿",cat:"kr",t:"s",T:10,F:1,D:60,W:0,X:0,u:0,a:0,wb:1,depth:"0,5 cm (Lichtkeimer)",startMode:"Direktsaat neben Bohnen",zone:"Kräuter / Bohnenbeet",tips:["Klassischer Begleiter zu Busch- und Stangenbohnen.","Vor der Vollblüte ernten für das beste Aroma."]},
+  {n:"Zitronenmelisse",e:"🍋",cat:"kr",t:"p",T:7,F:0,D:0,W:0,X:0,u:0,a:0,wb:2,depth:"0,5 cm / Topfballen",startMode:"Mehrjährig (gern Kübel)",zone:"Kräuter / Halbschatten",tips:["Sät sich gern aus – Blütenstände rechtzeitig kappen.","Vor der Blüte schneiden, sonst wird das Laub bitter."]},
+  // --- MEHR BLUMEN & BIENEN ---
+  {n:"Borretsch",e:"💙",cat:"bl",t:"s",T:8,F:0,D:55,W:0,X:0,u:0,a:0,wb:1,depth:"1–2 cm",startMode:"Direktsaat",zone:"Bienenstreifen / Rand",tips:["Extrem beliebte Bienenweide, sät sich selbst aus.","Junge Blätter schmecken leicht nach Gurke."]},
+  {n:"Kornblume",e:"💠",cat:"bl",t:"s",T:5,F:0,D:65,W:0,X:0,u:0,a:0,wb:1,depth:"1 cm",startMode:"Direktsaat",zone:"Blumenwiese / Beet",tips:["Robust und anspruchslos, mag mageren bis normalen Boden.","Verblühtes entfernen verlängert den Flor."]},
+  {n:"Aster",e:"🪻",cat:"bl",t:"p",T:8,F:0,D:90,W:4,X:0,u:0,a:0,wb:2,depth:"0,5 cm / Topfballen",startMode:"Jungpflanze / Teilung",zone:"Spätsommer-Beet",tips:["Liefert im September/Oktober noch Nektar für Insekten.","Alle 3–4 Jahre teilen, damit der Horst vital bleibt."]},
+  // --- OBST, BEEREN & STRÄUCHER ---
+  {n:"Erdbeere",e:"🍓",cat:"ob",t:"p",T:8,F:0,D:75,W:0,X:0,u:0,a:0,wb:2,depth:"Herz auf Bodenniveau",startMode:"Jungpflanzen / Beet",zone:"Beerenbeet / Hochbeet",tips:["Pflanzherz nicht eingraben (Fäulnis) und nicht freilegen.","Unter die Früchte Stroh oder Mulch legen."]},
+  {n:"Himbeere",e:"🫐",cat:"ob",t:"p",T:6,F:0,D:120,W:0,X:0,u:0,a:0,wb:2,depth:"5–8 cm",startMode:"Wurzelware / Container",startMode:"Container / Spalier",zone:"Beerenreihe / Spalier",tips:["Rankhilfe einplanen und Ausläufer im Zaum halten.","Sommer- und Herbsthimbeeren unterschiedlich zurückschneiden."]},
+  {n:"Brombeere",e:"🫐",cat:"ob",t:"p",T:7,F:0,D:140,W:0,X:0,u:0,a:0,wb:2,depth:"Container / Spalier",startMode:"Container / Drahtgerüst",zone:"Zaun / Rankwand",tips:["Stachellose Sorten sparen Nerven beim Ernten.","Abgetragene Ruten im Spätsommer bodennah entfernen."]},
+  {n:"Johannisbeere",e:"🍒",cat:"ob",t:"p",T:5,F:0,D:110,W:0,X:0,u:0,a:0,wb:2,depth:"etwas tiefer als Topf",startMode:"Strauch / Container",zone:"Beerenhecke",tips:["Rote/weiße und schwarze Sorten mischen für guten Fruchtansatz.","Ein Drittel der ältesten Triebe nach der Ernte verjüngen."]},
+  {n:"Stachelbeere",e:"🟢",cat:"ob",t:"p",T:5,F:0,D:105,W:0,X:0,u:0,a:0,wb:1,depth:"Container / Hochstamm",zone:"Beerenhecke / Halbschatten",tips:["Mehltau-resistente Sorten wählen und luftig schneiden.","Kann schon unreif für Kompott oder vollreif genascht werden."]},
+  {n:"Gartenhibiskus",e:"🌺",cat:"ob",t:"p",T:10,F:0,D:120,W:0,X:0,u:1,a:0,wb:2,depth:"Topfballen / Heckenlücke",zone:"Hecke / Ziergehölz",tips:["Treibt im Frühjahr spät aus – nicht voreilig für tot halten.","Stecklinge und Lücken in der Hecke lassen sich gut ergänzen."]},
+  // --- WEITERE GEMÜSE-ARTEN ---
+  {n:"Aubergine (Mini/Graffiti)",e:"🍆",cat:"gem",t:"p",T:15,F:1,D:105,W:9,X:0,u:1,a:0,wb:3,depth:"0,5 cm",startMode:"Mini-Gewächshaus mit Deckel",zone:"Wärmster Platz / Gewächshaus",tips:["Kühle Nächte bremsen den Fruchtansatz – abhärten lohnt.","Regelmäßig ernten, bevor die Schale stumpf wird."]},
+  {n:"Salatgurke / Mini-Gurke",e:"🥒",cat:"gem",t:"p",T:14,F:1,D:58,W:4,X:0,u:0,a:0,wb:3,depth:"1–2 cm",startMode:"Mini-Gewächshaus (Einzeltöpfe)",zone:"Rankhilfe / Gewächshaus",tips:["An Rankgitter ziehen für gerade Früchte und weniger Pilzdruck.","Nie mit eiskaltem Wasser gießen."]},
+  {n:"Hokkaido-Kürbis",e:"🎃",cat:"gem",t:"p",T:12,F:1,D:100,W:4,X:0,u:0,a:0,wb:2,depth:"2–3 cm",startMode:"Einzeltöpfe hell",zone:"Kompostnähe / Rand",tips:["Schale kann mitgegessen werden – spart Arbeit.","Früchte auf Stroh oder Ziegel legen gegen Fäulnis."]},
+  {n:"Butternut-Kürbis",e:"🎃",cat:"gem",t:"p",T:13,F:1,D:115,W:4,X:0,u:1,a:0,wb:2,depth:"2–3 cm",startMode:"Einzeltöpfe hell",zone:"Sonniger Rand",tips:["Braucht etwas längere Wärmeperiode als Hokkaido.","Vor dem ersten Frost ernten und gut nachreifen lassen."]},
+  {n:"Wirsing",e:"🥬",cat:"gem",t:"p",T:7,F:0,D:115,W:5,X:20,u:0,a:0,wb:2,depth:"0,5–1 cm",startMode:"Vorzucht hell",zone:"Starkzehrer-Beet",tips:["Kulturschutznetz gegen Kohlweißling und Kohlfliege.","Herbst-/Wintersorten werden nach Frost süßer."]},
+  {n:"Weißkohl / Rotkohl",e:"🥬",cat:"gem",t:"p",T:7,F:0,D:125,W:5,X:20,u:0,a:0,wb:2,depth:"0,5–1 cm",startMode:"Vorzucht hell",zone:"Starkzehrer-Beet",tips:["Gleichmäßige Wasserversorgung verhindert Platzköpfe.","Fruchtfolge beachten (nicht direkt nach Kohl)."]},
+  {n:"Grünkohl",e:"🥬",cat:"gem",t:"p",T:6,F:0,D:110,W:5,X:22,u:1,a:0,wb:2,depth:"0,5–1 cm",startMode:"Vorzucht hell",zone:"Winterbeet",tips:["Der Klassiker für späte Ernte nach Frost.","Von unten nach oben abblättern, Herz stehen lassen."]},
+  {n:"Pastinake",e:"🥕",cat:"gem",t:"s",T:6,F:0,D:130,W:0,X:0,u:0,a:0,wb:1,depth:"1–2 cm",startMode:"Direktsaat (keimt langsam)",zone:"Mittelzehrer-Beet",tips:["Keimt oft erst nach 3–4 Wochen – Radieschen als Markierungssaat.","Bleibt frosthart im Boden und wird süßer."]},
+  {n:"Knollensellerie",e:"🥔",cat:"gem",t:"p",T:12,F:1,D:140,W:10,X:0,u:1,a:0,wb:3,depth:"0,2 cm (Lichtkeimer)",startMode:"Mini-Gewächshaus mit Deckel",zone:"Starkzehrer-Beet",tips:["Nicht zu tief pflanzen – Herz muss frei bleiben.","Braucht viel Humus und Wasser."]},
+  {n:"Fenchel (Knollenfenchel)",e:"🌿",cat:"gem",t:"s",T:10,F:0,D:95,W:0,X:22,u:1,a:0,wb:2,depth:"1 cm",startMode:"Direktsaat (eher Sommer/Spätsommer)",zone:"Mittelzehrer-Beet",tips:["Im Frühsommer schießt er leicht – Hauptsaat ab Juni/Juli.","Knolle leicht anhäufeln für zartes Fleisch."]},
+  {n:"Rucola",e:"🥬",cat:"gem",t:"s",T:6,F:0,D:35,W:0,X:22,u:0,a:0,wb:2,depth:"0,5 cm",startMode:"Direktsaat",zone:"Lückenfüller / Beetrand",tips:["Erdflöhe mögen ihn – Vlies hilft bei Trockenheit.","Regelmäßig schneiden, sonst wird er scharf."]},
+  {n:"Kopfsalat",e:"🥬",cat:"gem",t:"p",T:6,F:0,D:60,W:4,X:20,u:0,a:0,wb:2,depth:"0,2 cm (Lichtkeimer)",startMode:"Vorzucht hell",zone:"Mittelzehrer-Beet",tips:["Flach setzen, damit das Herz nicht verfault.","In Hitzeperioden Teil-Schatten geben."]},
+  {n:"Dickbohne / Puffbohne",e:"🫛",cat:"gem",t:"s",T:4,F:0,D:90,W:0,X:20,u:1,a:0,wb:2,depth:"4–6 cm",startMode:"Direktsaat (sehr früh)",zone:"Beetrand / Windschutz",tips:["Verträgt Spätfrost deutlich besser als Buschbohnen.","Triebspitzen nach Befall mit schwarzen Läusen kappen."]},
+  {n:"Rhabarber",e:"🌱",cat:"gem",t:"p",T:5,F:0,D:0,W:0,X:0,u:0,a:0,wb:3,depth:"Knospenspitze knapp bedeckt",startMode:"Wurzelstock / Mehrjährig",zone:"Dauerbeet / Kompostnähe",tips:["Im ersten Jahr nicht beernten, ab Juni Erntestopp (Oxalsäure).","Stangen herausdrehen, nicht abschneiden."]},
+  {n:"Spargel (Dauerbeet)",e:"🌱",cat:"gem",t:"p",T:8,F:0,D:0,W:0,X:0,u:1,a:0,wb:2,depth:"15–20 cm (Graben)",startMode:"Wurzelballen / Mehrjährig",zone:"Dauerbeet (sandig/locker)",tips:["Braucht Geduld (2–3 Jahre bis Vollertrag).","Laub im Herbst erst nach Vergilben abschneiden."]},
+  // --- WEITERE KRÄUTER ---
+  {n:"Estragon (Franz.)",e:"🌿",cat:"kr",t:"p",T:8,F:1,D:0,W:0,X:0,u:1,a:0,wb:1,depth:"Topfballen / Steckling",startMode:"Mehrjährig (Winterschutz)",zone:"Kräuter / sonnig",tips:["Echter französischer Estragon blüht kaum – Jungpflanze kaufen.","Im Winter leicht abdecken."]},
+  {n:"Majoran",e:"🌿",cat:"kr",t:"p",T:12,F:1,D:65,W:6,X:0,u:0,a:0,wb:1,depth:"0,2 cm (Lichtkeimer)",startMode:"Vorzucht hell",zone:"Kräuter / warm",tips:["In NRW oft einjährig – im Spätsommer trocknen.","Feiner im Aroma als Oregano."]},
+  {n:"Zitronenthymian",e:"🍋",cat:"kr",t:"p",T:8,F:0,D:0,W:6,X:0,u:0,a:0,wb:1,depth:"Lichtkeimer",startMode:"Jungpflanze / Kübel",zone:"Kräuter / Beetrand",tips:["Duftet stark nach Zitrone und verträgt Schnitt.","Durchlässiges Substrat verhindert Wurzelfäule."]},
+  {n:"Minze (Pfefferminze)",e:"🌿",cat:"kr",t:"p",T:5,F:0,D:0,W:0,X:0,u:0,a:0,wb:3,depth:"Rhizom / Kübel",startMode:"Kübel / Sperre Pflicht",zone:"Kräuter / Halbschatten",tips:["Immer mit Sperre setzen, sonst übernimmt sie das Beet.","Blätter vor der Blüte ernten."]},
+  // --- WEITERE BLUMEN & GRÜNDÜNGUNG ---
+  {n:"Cosmea (Schmuckkörbchen)",e:"🌸",cat:"bl",t:"s",T:10,F:1,D:70,W:3,X:0,u:0,a:0,wb:1,depth:"0,5–1 cm",startMode:"Direktsaat / Vorzucht",zone:"Blumen / Schnittblumen",tips:["Mag eher mageren Boden – zu viel Dünger gibt nur Blattwerk.","Ständig verblühtes ausputzen."]},
+  {n:"Löwenmäulchen",e:"🌺",cat:"bl",t:"p",T:7,F:0,D:75,W:6,X:0,u:0,a:0,wb:2,depth:"Lichtkeimer",startMode:"Vorzucht hell",zone:"Beet / Kübel",tips:["Steckt leichten Frost weg und blüht lange.","Hummeln lieben die Blüten."]},
+  {n:"Lupine (Mehrjährig)",e:"🪻",cat:"bl",t:"p",T:6,F:0,D:85,W:0,X:0,u:0,a:0,wb:2,depth:"Topfballen / Saat",zone:"Staudenbeet / Stickstoff",tips:["Bindet Stickstoff über Knöllchenbakterien.","Nach der Blüte zurückschneiden für Nachblüte."]},
+  {n:"Phacelia (Bienenfreund)",e:"💜",cat:"bl",t:"s",T:5,F:0,D:50,W:0,X:0,u:1,a:1,wb:1,depth:"0,5–1 cm (Lichtkeimer)",startMode:"Direktsaat (Gründüngung)",zone:"Gründüngung / Zwischenfrucht",tips:["Keine Verwandtschaft zu Gemüse – super Lückenfüller.","Friert im Winter ab und lockert den Boden."]},
+  {n:"Winterroggen / Gründüngung",e:"🌾",cat:"bl",t:"s",T:3,F:0,D:0,W:0,X:0,u:1,a:1,wb:1,depth:"2–3 cm",startMode:"Direktsaat (Spätherbst)",zone:"Gründüngung / Ruhefläche",tips:["Überwintert grün und unterdrückt Beikräuter.","Im Frühjahr rechtzeitig einarbeiten, bevor er verholzt."]},
+  // --- WEITERES OBST & GEHÖLZE ---
+  {n:"Apfelbaum (Spalier/Säule)",e:"🍎",cat:"ob",t:"p",T:5,F:0,D:150,W:0,X:0,u:0,a:0,wb:2,depth:"Veredlungsstelle über Boden",startMode:"Container / Wurzelware",zone:"Obst / sonnig",tips:["Auf Befruchtersorte in der Nachbarschaft achten.","Veredlungsstelle darf nicht unter Erde liegen."]},
+  {n:"Birnbaum",e:"🍐",cat:"ob",t:"p",T:6,F:0,D:155,W:0,X:0,u:0,a:0,wb:2,depth:"Veredlungsstelle über Boden",startMode:"Container / Wurzelware",zone:"Obst / geschützt",tips:["Braucht etwas wärmeren Stand als Apfel.","Früchte kurz vor Vollreife pflücken und nachreifen."]},
+  {n:"Süßkirsche / Sauerkirsche",e:"🍒",cat:"ob",t:"p",T:6,F:0,D:130,W:0,X:0,u:0,a:0,wb:2,depth:"Veredlungsstelle über Boden",startMode:"Container / Jungbaum",zone:"Obst / Platz einplanen",tips:["Sauerkirschen sind oft selbstfruchtbar und robuster.","Vogelschutznetz bei Reife einplanen."]},
+  {n:"Heidelbeere (Kultur)",e:"🫐",cat:"ob",t:"p",T:7,F:0,D:120,W:0,X:0,u:1,a:0,wb:3,depth:"Kübel / Moorbeet-Erde",startMode:"Kübel / Spezialsubstrat",zone:"Sauerbeet / Kübel",tips:["Braucht zwingend sauren Boden (pH ca. 4–5) – kein Kalk.","Am besten 2 Sorten für besseren Ertrag."]},
+  {n:"Feige (Winterhart)",e:"🟣",cat:"ob",t:"p",T:10,F:1,D:140,W:0,X:0,u:1,a:0,wb:2,depth:"Kübel / geschützte Wand",startMode:"Kübel (Wurzelsperre)",zone:"Südseite / Laube",tips:["Wurzelsperre begrenzt den Trieb und fördert Früchte.","Im Kübel frostfrei oder gut eingepackt überwintern."]}
 ];
+
 const MN=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+const CAT_LABEL={gem:"Gemüse",kr:"Kräuter",bl:"Blumen",ob:"Obst & Sträucher"};
 const $=s=>document.querySelector(s);
 const LS={
   g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
   s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 };
 
-// IndexedDB für große 20-Jahres-Wetterarchive (kein localStorage-Limit)
 const IDB={
   open:()=>new Promise((res,rej)=>{
     if(!window.indexedDB)return rej("no-idb");
@@ -172,7 +313,7 @@ const pct=(a,p)=>[...a].sort((x,y)=>x-y)[Math.floor(p*(a.length-1))];
 const j=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
 const todayStr=()=>new Date().toLocaleDateString("sv");
 
-let ALL=[],C,FC,TD=doyOf(todayStr()),filter="all",searchQ="",lastSync=0,CUR_LOC=null,openSet=new Set();
+let ALL=[],C,FC,TD=doyOf(todayStr()),filter="all",searchQ="",phaseMode=LS.g("gm_pmode")||"journey",soilType=LS.g("gm_soil")||"normal",shadeMode=LS.g("gm_shade")||"sun",lastSync=0,CUR_LOC=null,openSet=new Set();
 
 function climate(time,mn,mu){
   const m7=mu.map((_,i)=>{let s=0,c=0;for(let k=Math.max(0,i-6);k<=i;k++)if(mu[k]!=null){s+=mu[k];c++}return c?s/c:null});
@@ -193,12 +334,12 @@ function climate(time,mn,mu){
 }
 
 function calc(p){
-  const[n,e,t,T,F,D,W,X,u,a]=p,hi=X||99,cap=a?999:C.firstP+(F?0:40),ok=[];
-  const pr=d=>C.yrs.filter(y=>y.m[d]>=T&&y.m[d]<=hi).length/C.n;
+  const hi=p.X||99,cap=p.a?334:(p.D?C.firstP+(p.F?0:40):320),ok=[];
+  const pr=d=>C.yrs.filter(y=>y.m[d]>=p.T&&y.m[d]<=hi).length/C.n;
   for(let d=1;d<=365;d++){
     const q=pr(d);let g=q>=.8;
-    if(F)g=g&&d+(t=="s"?10:0)>=C.lastP;
-    g=a?g&&d>=213:g&&d+D<=cap;
+    if(p.F)g=g&&d+(p.t=="s"?10:0)>=C.lastP;
+    g=p.a?(g&&d>=213&&d<=cap):(g&&d+(p.D||30)<=cap);
     ok[d]=g?q:0;
   }
   const runs=[];let s=0;
@@ -207,25 +348,37 @@ function calc(p){
     else if(s){if(d-s>=5)runs.push([s,d-1]);s=0}
   }
   const best=runs.length?(()=>{const r=runs[0];for(let d=r[0];d<=r[1];d++)if(ok[d]>=.9)return d;return r[0]})():0;
-  const vor=W?runs.map(r=>[Math.max(1,r[0]-7*W),r[0]-1]):[];
-  const har=a?[]:runs.map(r=>[r[0]+D,Math.min(r[1]+D,C.firstP+(F?0:25))]).filter(h=>h[0]<h[1]);
+  const vor=p.W?runs.map(r=>[Math.max(1,r[0]-7*p.W),r[0]-1]):[];
+  const har=(p.a||!p.D)?[]:runs.map(r=>[r[0]+p.D,Math.min(r[1]+p.D,C.firstP+(p.F?0:25))]).filter(h=>h[0]<h[1]);
 
-  // Dynamische Frost-/Kälte-Verlängerung über Live-Vorhersage
-  let blockedDays=0;
-  if(runs.length && TD>=runs[0][0] && TD<=runs[0][1]){
-    if(F && FC.min10<=1) blockedDays=Math.max(blockedDays,10);
-    else if(FC.m7<T-1) blockedDays=Math.max(blockedDays,7);
+  // Wetter-Veto / Rückzieher-Logik (wirkt aktiv UND bis 14 Tage vor Start!)
+  let blockedDays=0, vetoReason="";
+  if(runs.length){
+    const daysUntil=runs[0][0]-TD;
+    const inOrNear=(TD>=runs[0][0]&&TD<=runs[0][1]) || (daysUntil>0 && daysUntil<=14);
+    if(inOrNear){
+      if(p.F && FC.min10<=1){
+        blockedDays=10;
+        vetoReason=`Frost-Veto (${FC.min10.toFixed(1)} °C im 10-Tage-Trend)`;
+      }else if(FC.m7<p.T-1){
+        blockedDays=7;
+        vetoReason=`Boden zu kalt (${FC.m7.toFixed(1)} °C statt ≥ ${p.T} °C)`;
+      }else if(p.t==="s" && FC.rainNext3>=(soilType==="clay"?14:22)){
+        blockedDays=soilType==="clay"?7:4;
+        vetoReason=`${soilType==="clay"?"Lehm-Nässe-Veto":"Starkregen-Veto"} (${FC.rainNext3.toFixed(0)} mm in 3 Tagen)`;
+      }
+    }
   }
-  const effStart=best?best+blockedDays:0;
-  const effHarStart=a?0:(effStart?effStart+D:0);
-  const effHarEnd=a?0:(C.firstP+(F?0:25));
-  return{runs,vor,har,best,effStart,blockedDays,effHarStart,effHarEnd,prob:best?ok[best]:0};
+  const shadeShift=shadeMode==="shade"?10:shadeMode==="semi"?5:0;
+  const effStart=best?best+blockedDays+shadeShift:0;
+  const effHarStart=(p.a||!p.D)?0:(effStart?effStart+p.D:0);
+  const effHarEnd=(p.a||!p.D)?0:(C.firstP+(p.F?0:25));
+  return{runs,vor,har,best,effStart,blockedDays,vetoReason,effHarStart,effHarEnd,prob:best?ok[best]:0};
 }
 
 function wateringStatus(wb=2){
   if(FC.m7<4 || FC.min10<=0)return{k:"no",x:"Ruht / Kein Gießen"};
-  const wateredToday=LS.g("gm_watered")===todayStr();
-  if(wateredToday)return{k:"no",x:"Heute bereits gegossen"};
+  if(LS.g("gm_watered")===todayStr())return{k:"no",x:"Heute bereits gegossen"};
   const rainScore=FC.rainPast3*0.7+FC.rainNext3;
   const need=wb===3?12:wb===2?8:5;
   if(rainScore>=need)return{k:"no",x:`Nicht gießen (${FC.rainNext3.toFixed(0)} mm Regen)`};
@@ -234,53 +387,113 @@ function wateringStatus(wb=2){
 }
 
 function status(p,r){
-  const[,,t,T,F]=p,inR=x=>x.some(w=>TD>=w[0]&&TD<=w[1]);
-  if(inR(r.runs)){
-    if(F&&FC.min10<=1)return{k:"warn",x:"Warten · Frost im 10-Tage-Trend",in:0};
-    if(FC.m7<T-1)return{k:"warn",x:`Noch zu kalt · Boden ca. ${FC.m7.toFixed(0)} °C`,in:0};
-    return{k:"now",x:t=="s"?"Jetzt säen":"Jetzt pflanzen",in:0};
-  }
-  if(inR(r.vor))return{k:"vor",x:"Jetzt drinnen vorziehen",in:0};
+  const inR=x=>x.some(w=>TD>=w[0]&&TD<=w[1]);
+  if(p.a && (TD>334 || TD<60))return{k:"warn",x:"Pflanzsperre · Herbstfenster vorbei",in:Math.max(1,213-(TD<60?TD:TD-365)),veto:false};
+  if(r.blockedDays>0)return{k:"warn",x:`Zurückgezogen · ${r.vetoReason}`,in:r.blockedDays,veto:true};
+  if(inR(r.runs))return{k:"now",x:p.t=="s"?"Jetzt säen":"Jetzt pflanzen",in:0,veto:false};
+  if(inR(r.vor))return{k:"vor",x:p.startMode.includes("Mini")?"Vorziehen (Mini-Gewächshaus)":"Jetzt drinnen vorziehen",in:0,veto:false};
   const dl=[...r.vor,...r.runs].map(w=>w[0]>TD?w[0]-TD:w[0]+365-TD);
   const m=dl.length?Math.min(...dl):999;
-  return m<=45?{k:"soon",x:`in ${m} Tagen`,in:m}:{k:"",x:"",in:m};
+  return m<=45?{k:"soon",x:`in ${m} Tagen`,in:m,veto:false}:{k:"",x:"",in:m,veto:false};
 }
 
 const pos=d=>((d-1)/365*100).toFixed(2);
 const bar=(w,c)=>`<i class="b ${c}" style="left:${pos(w[0])}%;width:${Math.max(1.3,(w[1]-w[0]+1)/365*100).toFixed(2)}%"></i>`;
 
 function renderPhaseTracker(x){
-  const{p,r}=x, D=p[5];
+  const{p,r}=x, D=p.D||60;
   if(!r.effStart)return"";
   const start=r.effStart;
   const end=r.effHarEnd>start?r.effHarEnd:start+Math.max(60,D+30);
-  const span=Math.max(30,end-start);
-  const redEnd=Math.min(100,Math.max(10,(start/365)*100));
-  const grnW=p[9]?40:Math.max(12,((Math.min(end,start+Math.max(18,Math.round(D*0.35)))-start)/365)*100);
-  const harW=p[9]?0:Math.max(10,100-redEnd-grnW);
-  const progPct=Math.max(0,Math.min(100,(TD/365)*100));
-  const peakPct=Math.max(2,Math.min(98,(start/365)*100));
   const daysToGreen=start>TD?start-TD:0;
-  const w=wateringStatus(p[10]);
+  const w=wateringStatus(p.wb);
+  const isAutumnLock=p.a&&(TD>334||TD<60);
+
+  let redPct, grnPct, harPct, fillPct, peakPct, rightLabel, pillText;
+  if(phaseMode==="journey"){
+    const jStart=Math.max(1,TD-30);
+    const total=Math.max(60,end-jStart);
+    const redDays=Math.max(0,start-jStart);
+    const grnDays=p.a?Math.max(30,total-redDays):Math.max(18,Math.round(D*0.35));
+    redPct=Math.min(72,Math.max(14,(redDays/total)*100));
+    grnPct=p.a?(100-redPct):Math.min(100-redPct-10,Math.max(14,(grnDays/total)*100));
+    harPct=p.a?0:Math.max(0,100-redPct-grnPct);
+    fillPct=Math.max(6,Math.min(94,((TD-jStart)/total)*100));
+    peakPct=Math.max(4,Math.min(96,redPct));
+    const pctWait=daysToGreen>0?Math.min(99,Math.round((1-daysToGreen/Math.max(1,start-jStart))*100)):100;
+    pillText=isAutumnLock?"HEUTE · SPERRE":daysToGreen>0?`HEUTE · -${daysToGreen} T (${pctWait}%)`:`HEUTE · BEREIT`;
+    rightLabel=(p.a||!p.D)?"Überwinterung / Dauer":`Ernte bis ${fmt(end)}`;
+  }else{
+    redPct=Math.min(100,Math.max(10,(start/365)*100));
+    grnPct=(p.a||!p.D)?35:Math.max(10,((Math.min(end,start+Math.max(18,Math.round(D*0.35)))-start)/365)*100);
+    harPct=(p.a||!p.D)?0:Math.max(0,100-redPct-grnPct);
+    fillPct=Math.max(4,Math.min(96,(TD/365)*100));
+    peakPct=Math.max(4,Math.min(96,(start/365)*100));
+    pillText=`HEUTE · ${fmt(TD)}`;
+    rightLabel=(p.a||!p.D)?"Überwinterung / Dauer":`Ernte ab ${fmt(r.effHarStart)}`;
+  }
 
   return`<div class="phase-box">
     <div class="phase-head">
-      <span>${daysToGreen>0?`⏳ Noch ${daysToGreen} Tage bis Grün`:`✅ Sicheres Pflanz-/Saatfenster`}</span>
-      <span class="w-badge ${w.k}">💧 ${w.x}</span>
+      <span>${isAutumnLock?"⛔ Pflanzsperre (Herbstfenster vorbei)":r.blockedDays>0?`↩️ Zurückgezogen: ${r.vetoReason}`:daysToGreen>0?`⏳ Noch ${daysToGreen} Tage bis Grün`:`✅ Sicheres Pflanz-/Saatfenster`}</span>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button class="phase-mode-btn" data-pmode="${phaseMode==="journey"?"year":"journey"}" type="button">${phaseMode==="journey"?"Skala: Pflanzen-Reise ⇄":"Skala: Jahr ⇄"}</button>
+        <span class="w-badge ${w.k}">💧 ${w.x}</span>
+      </div>
     </div>
-    <div class="phase-track">
-      <div class="seg-red" style="width:${redEnd.toFixed(1)}%"></div>
-      <div class="seg-grn" style="width:${grnW.toFixed(1)}%"></div>
-      ${harW>0?`<div class="seg-har" style="width:${harW.toFixed(1)}%"></div>`:""}
-      <div class="phase-fill" style="width:${progPct.toFixed(1)}%"></div>
-      <div class="phase-peak" style="left:calc(${peakPct.toFixed(1)}% - 2px)" title="Perfekter Start: ${fmt(start)}"></div>
+    <div class="mbar-wrap">
+      <div class="mbar-pill" style="left:${fillPct.toFixed(1)}%">${pillText}</div>
+      <div class="mbar-diamond" style="left:${peakPct.toFixed(1)}%" title="Perfekter Start: ${fmt(start)}"></div>
+      <div class="phase-track">
+        <div class="seg-red" style="width:${redPct.toFixed(1)}%"></div>
+        <div class="seg-grn" style="width:${grnPct.toFixed(1)}%"></div>
+        ${harPct>0?`<div class="seg-har" style="width:${harPct.toFixed(1)}%"></div>`:""}
+        <div class="phase-fill" style="width:${fillPct.toFixed(1)}%"></div>
+      </div>
     </div>
     <div class="phase-labels">
-      <span>Rot: Risiko${r.blockedDays?` (+${r.blockedDays}T Forecast)`:""}</span>
-      <span>⚪ Start: ${fmt(start)}</span>
-      <span>${p[9]?"Überwinterung":`Ernte-Peak ab ${fmt(r.effHarStart)}`}</span>
+      <span>Rot: Sperre${r.blockedDays?` (+${r.blockedDays}T Forecast)`:""}</span>
+      <span>◆ Start: ${fmt(start)}</span>
+      <span>${rightLabel}</span>
     </div>
   </div>`;
+}
+
+
+const MISCH=[
+  {k:["tomate"],good:["Basilikum","Petersilie","Tagetes","Kapuzinerkresse","Möhren","Knoblauch","Zwiebel"],bad:["Kartoffel","Fenchel","Erbse","Stangenbohne","Buschbohne","Kohl","Kohlrabi","Brokkoli","Rosenkohl","Wirsing","Weißkohl","Grünkohl"],note:"Tomaten nicht neben Kartoffeln (Kraut-/Braunfäule) und nicht neben Fenchel stellen."},
+  {k:["kartoffel"],good:["Ringelblume","Tagetes","Spinat","Buschbohne","Stangenbohne","Meerrettich","Serradella"],bad:["Tomate","Zwiebel","Knoblauch","Kürbis","Gurke","Sonnenblume","Apfelbaum"],note:"Kartoffeln brauchen Abstand zu Tomaten und Zwiebelgewächsen; Tagetes/Ringelblume helfen gegen Nematoden."},
+  {k:["chili","paprika","aubergine"],good:["Basilikum","Tagetes","Ringelblume","Zwiebel","Knoblauch","Mangold"],bad:["Fenchel","Kohlrabi","Erbse","Bohne"],note:"Nachtschatten mögen Nachbarn, die wenig Schatten werfen und Schädlinge fernhalten."},
+  {k:["gurke","zucchini","kürbis","melone"],good:["Buschbohne","Stangenbohne","Dill","Kapuzinerkresse","Tagetes","Radieschen","Mais"],bad:["Kartoffel","Tomate","Kräuter mit starker ätherischer Konkurrenz (Salbei/Wermut)"],note:"Kürbisgewächse vertragen sich gut mit Leguminosen; Fenchel und bittere Kräuter fernhalten."},
+  {k:["möhre","pastinake","schwarzwurzel","rote bete"],good:["Zwiebel","Lauch","Frühlingszwiebel","Schnittlauch","Radieschen","Salat","Dill"],bad:["Petersilie","Anis","Fenchel","Wermut"],note:"Zwiebelduft hält Möhrenfliege fern; Doldenblütler untereinander (z. B. Möhre + Petersilie) besser trennen."},
+  {k:["zwiebel","knoblauch","lauch","frühlingszwiebel"],good:["Möhre","Erdbeere","Rote Bete","Salat","Kamille","Serradella"],bad:["Bohne","Erbse","Lauch untereinander (Fruchtfolge)","Kartoffel"],note:"Allium-Arten schützt man durch Fruchtfolge; Bohnen und Erbsen mögen keine Zwiebelnachbarn."},
+  {k:["kohlrabi","brokkoli","rosenkohl","wirsing","weißkohl","grünkohl","pak choi"],good:["Sellerie","Buschbohne","Spinat","Mangold","Salat","Dill","Kamille","Tagetes"],bad:["Zwiebel","Knoblauch","Erdbeere","Senf/Raps-Gründüngung"],note:"Kohl braucht Nachbarn mit wenig Wurzelkonkurrenz; keine kreuzblütige Gründüngung direkt davor."},
+  {k:["erbse","bohne","edamame"],good:["Gurke","Kartoffel","Möhre","Sellerie","Bohnenkraut","Serradella"],bad:["Zwiebel","Knoblauch","Lauch","Fenchel"],note:"Bohnenkraut an Bohnen verbessert Aroma und wehrt Läuse ab; Zwiebeln bremsen Hülsenfrüchte."},
+  {k:["salat","spinat","rucola","feldsalat"],good:["Radieschen","Erdbeere","Zwiebel","Möhre","Kohlrabi","Tagetes"],bad:["Petersilie","Sellerie (bei engem Stand)"],note:"Schnelle Blattkulturen eignen sich als Lückenfüller zwischen Starkzehrern."},
+  {k:["erdbeere"],good:["Knoblauch","Schnittlauch","Borretsch","Spinat","Salat"],bad:["Kohl","Kürbis","Tomate","Himbeere (zu nah an Krankheitsdruck)"],note:"Knoblauch und Schnittlauch zwischen Erdbeeren mindern Pilz-/Grauschimmelrisiko."},
+  {k:["himbeere","brombeere","johannisbeere","stachelbeere"],good:["Ringelblume","Kapuzinerkresse","Knoblauch"],bad:["Kartoffel","Tomate","Kirsche/Steinobst (zu dicht)"],note:"Beerensträucher als eigene Reihe/Hecke setzen; Wurzelkonkurrenz zu Starkzehrern vermeiden."},
+  {k:["minze","rosmarin","thymian","salbei","oregano","lavendel"],good:["Lavendel","Thymian","Salbei","Oregano","Rosmarin"],bad:["Minze (immer im Kübel/Sperre)","Basilikum (mag mehr Feuchtigkeit)"],note:"Mediterrane Trockenkräuter passen zusammen; Minze gehört wegen Ausläufern strikt in den Kübel."}
+];
+function getMisch(name){
+  const n=name.toLowerCase();
+  const hit=MISCH.find(m=>m.k.some(k=>n.includes(k)));
+  if(hit)return hit;
+  return{good:["Ringelblume","Tagetes","Kapuzinerkresse"],bad:["Fenchel (bei empfindlichen Kulturen)"],note:"Mischkultur-Faustregel: Stark-, Mittel- und Schwachzehrer rotieren, Blühstreifen als Puffer."};
+}
+
+function renderTips(x){
+  const p=x.p;
+  const m=getMisch(p.n);
+  return`<div class="tips-grid">
+    <div class="tip-card"><b>📏 Saattiefe & Start</b>${p.depth}<br>Start: ${p.startMode}</div>
+    <div class="tip-card"><b>🗺️ 300-m²-Zone</b>${p.zone}<br>Boden: ≥ ${p.T} °C${p.X?`, ≤ ${p.X} °C`:""}${p.F?", nach letztem Frost":""}</div>
+    <div class="tip-card"><b>💡 2 Praxis-Tipps</b><ul><li>${p.tips[0]}</li><li>${p.tips[1]}</li></ul></div>
+  </div>
+  <div class="misch-grid">
+    <div class="misch-ok"><b>🤝 Gute Nachbarn (zusammen)</b>${m.good.join(", ")}</div>
+    <div class="misch-bad"><b>⛔ Schlechte Nachbarn (trennen)</b>${m.bad.join(", ")}</div>
+  </div>
+  <div style="margin-top:6px;font-size:11.5px;color:var(--mut)">📌 ${m.note}</div>`;
 }
 
 function updateLiveBadge(offline=false){
@@ -296,26 +509,42 @@ function updateLiveBadge(offline=false){
 function render(){
   if(!C||!FC)return;
   const now=ALL.filter(x=>x.s.k=="now"||x.s.k=="vor");
-  const nxt=ALL.filter(x=>x.r.runs.length&&!now.includes(x)).sort((a,b)=>(a.s.in??999)-(b.s.in??999))[0];
+  const vetos=ALL.filter(x=>x.s.veto);
+  const nxt=ALL.filter(x=>x.r.runs.length&&!now.includes(x)&&!x.s.veto&&!(x.p.a&&(TD>334||TD<60))).sort((a,b)=>(a.s.in??999)-(b.s.in??999))[0];
   const wGlobal=wateringStatus(2);
   const wateredToday=LS.g("gm_watered")===todayStr();
 
+  const vetoChips=vetos.slice(0,4).map(x=>`<span class="chip veto">↩️ ${x.p.e} ${x.p.n} zurückgezogen</span>`).join("");
   const hero=now.length
-    ?`<h2>Heute passt es für ${now.length} Pflanzen</h2><div class="chips">${now.slice(0,10).map(x=>`<span class="chip">${x.p[1]} ${x.p[0]} · ${x.s.x.replace("Jetzt ","")}</span>`).join("")}</div>`
-    :`<h2>Winterruhe – Garten pausiert</h2><div class="chips">${nxt?`<span class="chip">Als Nächstes: ${nxt.p[1]} ${nxt.p[0]} ab ${fmt(nxt.r.effStart||nxt.r.runs[0][0])}</span>`:""}</div>`;
+    ?`<h2>Heute passt es für ${now.length} Kulturen</h2><div class="chips">${now.slice(0,10).map(x=>`<span class="chip">${x.p.e} ${x.p.n} · ${x.s.x.replace("Jetzt ","")}</span>`).join("")}${vetoChips}</div>`
+    :`<h2>Winterruhe – Garten pausiert</h2><div class="chips">${nxt?`<span class="chip">Als Nächstes: ${nxt.p.e} ${nxt.p.n} ab ${fmt(nxt.r.effStart||nxt.r.runs[0][0])}</span>`:""}${vetoChips}</div>`;
 
   const q=searchQ.trim().toLowerCase();
+  const nextStartOf=x=>{
+    const v=x.r.vor.length?x.r.vor[0][0]:0;
+    const s=x.r.effStart||x.r.runs[0][0];
+    if(v && (v>=TD || s<TD))return v;
+    return s;
+  };
   const list=ALL.filter(x=>{
     if(!x.r.runs.length)return false;
-    if(q && !x.p[0].toLowerCase().includes(q))return false;
-    if(filter=="now")return x.s.k=="now"||x.s.k=="vor"||x.s.k=="soon"||x.s.k=="warn";
-    if(filter=="u")return !!x.p[8];
+    if(q && !x.p.n.toLowerCase().includes(q) && !x.p.zone.toLowerCase().includes(q))return false;
+    if(filter=="now")return x.s.k=="now"||x.s.k=="vor"||x.s.k=="soon"||x.s.veto;
+    if(filter=="gem"||filter=="kr"||filter=="bl"||filter=="ob")return x.p.cat===filter;
+    if(filter=="u")return !!x.p.u;
     return true;
+  }).sort((a,b)=>{
+    const da=nextStartOf(a), db=nextStartOf(b);
+    const deltaA=da>=TD?da-TD:da+365-TD;
+    const deltaB=db>=TD?db-TD:db+365-TD;
+    return deltaA-deltaB;
   });
+
+  const tabs=[["all",`Alle (${ALL.length})`],["now","Jetzt & bald"],["gem","Gemüse"],["kr","Kräuter"],["bl","Blumen"],["ob","Obst & Sträucher"],["u","Spezial"]];
 
   $("#app").innerHTML=`
   <div class="card hero">
-    <small>Berechnet aus ${C.n} Jahren Archivdaten + 10-Tage-Vorhersage · heute ${fmt(TD)}</small>
+    <small>300 m² Gartenmanager · ${C.n} Jahre Archiv + 10-Tage-Forecast · heute ${fmt(TD)}</small>
     ${hero}
     <div class="kpi">
       <div><b>${FC.m7.toFixed(1)} °C</b><span>Boden (7-Tage-Mittel)</span></div>
@@ -327,10 +556,46 @@ function render(){
       <div><b>💧 Gieß-Check: ${wGlobal.x}</b><div style="font-size:11px;color:var(--mut)">Letzte 3 Tage: ${FC.rainPast3.toFixed(1)} mm · Nächste 3 Tage: ${FC.rainNext3.toFixed(1)} mm</div></div>
       <button class="water-btn ${wateredToday?"done":""}" id="waterToggle">${wateredToday?"✓ Heute gegossen":"Als gegossen markieren"}</button>
     </div>
+    <div class="plan-box">
+      <h3>🧭 Nächste geplante Schritte (Wann · Was · Wo · Wie)</h3>
+      <div class="plan-list">${(()=>{
+        const upcoming=ALL
+          .filter(x=>x.r.runs.length && !x.s.veto && !(x.p.a&&(TD>334||TD<60)))
+          .map(x=>{
+            const nextVor=x.r.vor.length?x.r.vor[0][0]:0;
+            const nextRun=x.r.effStart||x.r.runs[0][0];
+            const isVorNext=nextVor && nextVor>=TD && nextVor<nextRun;
+            const d=isVorNext?nextVor:nextRun;
+            const delta=d>=TD?d-TD:d+365-TD;
+            return{x,d,delta,mode:isVorNext?`Vorziehen (${x.p.startMode})`:`${x.p.t==="s"?"Säen":"Pflanzen"} (${x.p.startMode})`};
+          })
+          .sort((a,b)=>a.delta-b.delta)
+          .slice(0,4);
+        if(!upcoming.length)return '<div class="plan-item"><b>Aktuell keine offenen Starts</b><span>Alles in Winterruhe oder auf Veto.</span></div>';
+        return upcoming.map(u=>{
+          const r=u.x.r, p=u.x.p;
+          const endStr=(p.a||!p.D)?"Überwinterung / mehrjährig":`Ernte ca. ${fmt(r.effHarStart)} – ${fmt(r.effHarEnd)}`;
+          const runEnd=r.runs.length?fmt(r.runs[0][1]):"–";
+          return `<div class="plan-item"><b>${p.e} ${p.n} · ${u.delta===0?"Heute":`in ${u.delta} Tagen`}</b><span>📅 Start: <b>${fmt(u.d)}</b> (Fenster bis ${runEnd})<br>🏁 Ende: ${endStr}<br>📍 Wo: ${p.zone}<br>🛠️ Wie: ${u.mode} · Tiefe: ${p.depth}</span></div>`;
+        }).join("");
+      })()}</div>
+    </div>
+  </div>
+  <div class="soil-bar">
+    <label>Boden: <select id="soilSel">
+      <option value="normal" ${soilType==="normal"?"selected":""}>Normal / Mischboden</option>
+      <option value="clay" ${soilType==="clay"?"selected":""}>Schwerer Lehm (strengeres Nässe-Veto)</option>
+      <option value="sand" ${soilType==="sand"?"selected":""}>Sandig / schnell warm</option>
+    </select></label>
+    <label>Licht: <select id="shadeSel">
+      <option value="sun" ${shadeMode==="sun"?"selected":""}>Sonnig (±0 T)</option>
+      <option value="semi" ${shadeMode==="semi"?"selected":""}>Halbschatten (+5 T)</option>
+      <option value="shade" ${shadeMode==="shade"?"selected":""}>Laube/Hecke Schatten (+10 T)</option>
+    </select></label>
   </div>
   <div class="controls">
-    <div class="tabs">${[["all","Alle"],["now","Jetzt & bald"],["u","Überraschend"]].map(([k,l])=>`<button data-f="${k}" class="${filter==k?"on":""}">${l}</button>`).join("")}</div>
-    <input class="search-mini" id="srch" placeholder="Pflanze filtern …" value="${searchQ.replace(/"/g,"&quot;")}">
+    <div class="tabs">${tabs.map(([k,l])=>`<button data-f="${k}" class="${filter==k?"on":""}">${l}</button>`).join("")}</div>
+    <input class="search-mini" id="srch" placeholder="Pflanze / Zone filtern …" value="${searchQ.replace(/"/g,"&quot;")}">
   </div>
 
   <div class="card cal"><div class="g">
@@ -339,23 +604,18 @@ function render(){
       const{p,r,s}=x,idx=ALL.indexOf(x),isOpen=openSet.has(idx);
       const lockBar=r.blockedDays?`<i class="b wlock" style="left:${pos(TD)}%;width:${Math.max(1.5,r.blockedDays/365*100).toFixed(2)}%"></i>`:"";
       return`<div class="r ${isOpen?"o":""}" data-i="${idx}">
-        <div class="nm"><em>${p[1]}</em><div>${p[0]}${p[9]?" ★":""}<small class="k-${s.k}">${s.x}</small></div></div>
+        <div class="nm"><em>${p.e}</em><div>${p.n}<span class="cat-tag">${CAT_LABEL[p.cat]}</span><small class="k-${s.k}">${s.x}</small></div></div>
         <div class="t">
           <i class="td" style="left:${pos(TD)}%"></i>
           ${r.vor.map(w=>bar(w,"v")).join("")}
           ${r.runs.map(w=>bar(w,"s")).join("")}
           ${lockBar}
           ${r.har.map(w=>bar(w,"h")).join("")}
-          <i class="d" style="left:calc(${pos(r.effStart)}% - 2.5px)" title="Perfekter Start: ${fmt(r.effStart)}"></i>
+          <i class="d" style="left:calc(${pos(r.effStart)}% - 1.5px)" title="Perfekter Start: ${fmt(r.effStart)}"></i>
         </div>
         <div class="dt">
           ${renderPhaseTracker(x)}
-          <b>Bester Start: ${fmt(r.effStart)}</b> · passt in ${Math.round(r.prob*100)} % der letzten ${C.n} Jahre
-          ${r.blockedDays?`<br><span style="color:var(--w)">Forecast-Bremse: Start um +${r.blockedDays} Tage verschoben</span>`:""}
-          <br>${p[2]=="s"?"Säen":"Pflanzen"}: ${r.runs.map(w=>fmt(w[0])+" – "+fmt(w[1])).join(" · ")}
-          ${r.vor.length?`<br>Vorziehen ab ${fmt(r.vor[0][0])}`:""}
-          ${r.har.length?`<br>Ernte ca. ${fmt(r.har[0][0])} – ${fmt(r.har[0][1])}`:""}
-          <br>Bedingung: Boden ≥ ${p[3]} °C${p[7]?`, ≤ ${p[7]} °C`:""}${p[4]?", nach letztem Frost":""}
+          ${renderTips(x)}
         </div>
       </div>`;
     }).join("")}
@@ -366,29 +626,30 @@ function render(){
       const{p,r,s}=x,idx=ALL.indexOf(x),isOpen=openSet.has(idx);
       return`<div class="m-card ${isOpen?"o":""}" data-i="${idx}">
         <div class="m-top">
-          <div class="m-name"><em>${p[1]}</em><div>${p[0]}${p[9]?" ★":""}<div class="m-sub k-${s.k}">${s.x||`Ab ${fmt(r.effStart)}`}</div></div></div>
+          <div class="m-name"><em>${p.e}</em><div>${p.n}<span class="cat-tag">${CAT_LABEL[p.cat]}</span><div class="m-sub k-${s.k}">${s.x||`Ab ${fmt(r.effStart)}`}</div></div></div>
           <span style="font-size:12px;color:var(--mut)">${isOpen?"▲":"▼"}</span>
         </div>
         ${renderPhaseTracker(x)}
         <div class="m-dt">
-          <b>Bester Start: ${fmt(r.effStart)}</b> (${Math.round(r.prob*100)} % Sicherheit)<br>
-          ${p[2]=="s"?"Säen":"Pflanzen"}: ${r.runs.map(w=>fmt(w[0])+" – "+fmt(w[1])).join(" · ")}
-          ${r.har.length?`<br>Ernte ca. ${fmt(r.har[0][0])} – ${fmt(r.har[0][1])}`:""}
+          ${renderTips(x)}
         </div>
       </div>`;
     }).join("")}
   </div>
 
   <div class="leg">
-    <span><i style="background:var(--v)"></i>Vorziehen</span>
+    <span><i style="background:var(--v)"></i>Vorziehen (z. B. Mini-Gewächshaus)</span>
     <span><i style="background:var(--gr)"></i>Säen / Pflanzen</span>
     <span><i style="background:var(--o)"></i>Ernte (Peak → Auslauf)</span>
-    <span>⚪ sicherer Start</span>
-    <span>★ Herbst-/Überwinterungskultur</span>
+    <span style="color:var(--b)">│ Heute</span>
+    <span>◆ sicherer Start</span>
   </div>`;
 
   const srch=$("#srch");
   if(srch)srch.oninput=e=>{searchQ=e.target.value;const posC=e.target.selectionStart;render();const ns=$("#srch");if(ns){ns.focus();ns.setSelectionRange(posC,posC)}};
+  const soilSel=$("#soilSel"),shadeSel=$("#shadeSel");
+  if(soilSel)soilSel.onchange=e=>{soilType=e.target.value;LS.s("gm_soil",soilType);if(C&&FC){ALL=P.map(p=>{const r=calc(p);return{p,r,s:status(p,r)}});render()}};
+  if(shadeSel)shadeSel.onchange=e=>{shadeMode=e.target.value;LS.s("gm_shade",shadeMode);if(C&&FC){ALL=P.map(p=>{const r=calc(p);return{p,r,s:status(p,r)}});render()}};
   const wb=$("#waterToggle");
   if(wb)wb.onclick=()=>{const cur=LS.g("gm_watered")===todayStr();LS.s("gm_watered",cur?"":todayStr());render()};
 }
@@ -396,12 +657,11 @@ function render(){
 async function load(lat,lon,name,silent=false){
   CUR_LOC={lat,lon,name};
   $("#ort").textContent=name;
-  document.title=`${name} · Pflanzkalender`;
+  document.title=`${name} · Gartenmanager`;
   const key=`gm_arch_${lat.toFixed(2)}_${lon.toFixed(2)}`;
   const fcKey=`gm_fc_${lat.toFixed(2)}_${lon.toFixed(2)}`;
   const y1=new Date().getFullYear()-1;
 
-  // Stale-While-Revalidate: Sofort aus Cache zeichnen
   let arch=await IDB.g(key)||LS.g(key);
   let fcCache=LS.g(fcKey);
   if(arch && fcCache && !silent){
@@ -447,6 +707,8 @@ $("#f").onsubmit=async e=>{
 };
 
 document.addEventListener("click",e=>{
+  const pm=e.target.closest("[data-pmode]");
+  if(pm){e.stopPropagation();phaseMode=pm.dataset.pmode;LS.s("gm_pmode",phaseMode);render();return}
   const b=e.target.closest("[data-f]");
   if(b){filter=b.dataset.f;render();return}
   const r=e.target.closest("[data-i]");
@@ -457,7 +719,7 @@ document.addEventListener("click",e=>{
   }
 });
 
-// Live Auto-Sync ohne F5 (alle 20 Min, beim Zurückkehren, bei Online-Event & Mitternacht)
+// Live Auto-Sync ohne F5
 setInterval(()=>{if(CUR_LOC)load(CUR_LOC.lat,CUR_LOC.lon,CUR_LOC.name,true)},1200000);
 setInterval(()=>{updateLiveBadge(!navigator.onLine);const nowD=doyOf(todayStr());if(nowD!==TD&&C&&FC){TD=nowD;ALL=P.map(p=>{const r=calc(p);return{p,r,s:status(p,r)}});render()}},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&CUR_LOC&&Date.now()-lastSync>900000)load(CUR_LOC.lat,CUR_LOC.lon,CUR_LOC.name,true)});
